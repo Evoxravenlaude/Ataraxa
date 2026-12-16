@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>siesta</title>
+<meta name="claude:search" content="siesta is a funding-rate vault for stock tokens: it holds the token, shorts the same stock on a perp and keeps the funding payments. The home page opens on an oil-painted desert at night that melts into a dusk mesa as you scroll, then shows a live board of six stock vaults and an animated text-art hammock. Similar to delta-neutral or basis-trade yield vaults.">
+<meta name="description" content="A funding-rate vault for stock tokens: hold the token, short its perp, keep the funding.">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/art/hero.jpg" as="image">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
+  <a class="l" href="vaults.html">Vaults</a>
+  <a class="l hide-s" href="how.html">How it works</a>
+  <a class="btn moon" href="vault.html#nvda">Open a vault</a>
+</header>
+<main>
+<section class="melt" id="melt">
+  <div class="melt-stick">
+    <img class="fb a" src="assets/art/hero.jpg" alt="Painting of a figure napping in a hammock strung between two saguaros under a large orange moon">
+    <img class="fb b" src="assets/art/mesaw.jpg" alt="Painting of two red mesas at dusk with a lone rider">
+    <canvas aria-hidden="true"></canvas>
+    <div class="mc a">
+      <h1>the market argues. you nap.</h1>
+      <p class="sub">siesta holds a stock token, shorts the same stock’s perp, and keeps the funding. Price moves cancel out. The rate keeps paying.</p>
+      <div class="row"><a class="btn" href="vaults.html">See the vaults</a><a class="btn ghost" href="how.html">How it works</a></div>
+    </div>
+    <div class="mc b">
+      <h2>Two legs, one hammock.</h2>
+      <p class="sub">Spot and perps already trade the same stocks, and nothing joins them. siesta ties one end to each and lies down in the middle.</p>
+      <div class="legs">
+        <div><b>Hold</b><p>Your deposit buys the stock token and keeps it.</p></div>
+        <div><b>Short</b><p>A perp short of the same size, so price moves cancel.</p></div>
+        <div><b>Collect</b><p>When longs pay shorts, the vault keeps it. Every hour.</p></div>
+      </div>
+    </div>
+    <span class="hint" aria-hidden="true">scroll</span>
+  </div>
+</section>
+
+<section class="band" id="board">
+  <div class="wrap">
+    <div class="head">
+      <h2>Six vaults, one per stock.</h2>
+      <p>Prices come from the stock token feed. Funding, APR and deposits are demo numbers until the vaults open.<br><span class="feed"><i></i><b>price snapshot</b></span></p>
+    </div>
+    <div class="board" id="brd" role="table" aria-label="Vaults"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap lull">
+    <div>
+      <h2>Nothing to watch.</h2>
+      <p>With the legs cancelling out, the chart stops mattering. The vault rebalances in the background and funding lands every hour. Hover or tap the hammock to see the frame under the type.</p>
+      <a class="btn ghost" href="vault.html#nvda">Open the NVDA vault</a>
+    </div>
+    <div class="ascii" id="asc" tabindex="0" role="img" aria-label="Animated text drawing of a figure swaying in a hammock between two saguaros under the moon">
+      <pre aria-hidden="true"></pre><canvas aria-hidden="true"></canvas>
+      <span class="ct">01/12</span><span class="tip">hover or tap for the frame</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Where the nap ends.</h2><p>Price risk mostly cancels. These don’t.</p></div>
+    <div class="risks">
+      <div><b>Funding flips</b><p>When the crowd turns bearish, shorts pay longs. The vault pays too, until it steps aside.</p></div>
+      <div><b>Legs drift</b><p>Token and perp prices can part for a while, mostly around opens, closes and news.</p></div>
+      <div><b>Margin calls</b><p>A sharp rally drains the short’s margin. Rebalancing has to get there first.</p></div>
+      <div><b>Code</b><p>The token, the perp venue and the vault all run on contracts. Any of them can break.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <img src="assets/art/road_w.jpg" alt="" loading="lazy">
+  <div class="wrap band"><h2>Pick a stock. Lie down.</h2><a class="btn moon" href="vaults.html">See the vaults</a></div>
+</section>
+</main>
+<footer class="foot">
+  <div>
+    <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
+    <p style="margin-top:14px">siesta is independent and not affiliated with Robinhood Markets, Inc. Prices come from the public stock token feed. Funding, APRs and deposits on this site are demo numbers: no vault is open, and nothing here is an offer or advice.</p>
+  </div>
+  <nav aria-label="Footer"><a href="vaults.html">Vaults</a><a href="how.html">How it works</a><a href="vault.html#nvda">NVDA vault</a></nav>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/melt.js"></script>
+<script src="assets/js/board.js"></script>
+<script src="assets/js/ascii.js"></script>
+<script>{ mountBoard(document.getElementById('brd')); mountAscii(document.getElementById('asc')); }</script>
+</body>
+</html>
