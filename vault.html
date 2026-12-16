@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>siesta vault</title>
+<meta name="claude:search" content="A single stock vault on siesta, a funding-rate vault for stock tokens. Shows the live stock token price, demo APR and deposits, a demo deposit and withdraw form, the balance between the token and the perp short, an hourly funding chart for the last seven days and the checks that pause the vault. Similar to a DeFi vault detail page.">
+<meta name="description" content="A funding-rate vault for stock tokens: hold the token, short its perp, keep the funding.">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="nav" data-solid="1">
+  <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
+  <a class="l" href="vaults.html">Vaults</a>
+  <a class="l hide-s" href="how.html">How it works</a>
+  <a class="btn moon" href="vault.html#nvda">Open a vault</a>
+</header>
+<main>
+<section class="band" style="padding-bottom:28px">
+  <div class="wrap">
+    <div class="vhead">
+      <div>
+        <div class="t"><img id="vimg" src="assets/art/moonc.jpg" alt=""><div><h1 id="vsym">NVDA</h1><span id="vname">NVIDIA vault</span></div></div>
+        <div class="vmeta"><nav class="pick" id="pick" aria-label="Other vaults"></nav></div>
+      </div>
+      <div>
+        <div class="kpis">
+          <div><b id="kpx" class="num">–</b><span>stock token price</span></div>
+          <div class="hot"><b id="kapr"></b><span>7-day APR · <span id="knet"></span></span></div>
+          <div><b id="ktvl"></b><span>deposits · <span id="kcap"></span></span></div>
+        </div>
+        <div class="vmeta"><span class="feed"><i></i><b>price snapshot</b></span><span class="demo">funding, APR and deposits are demo numbers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:12px">
+  <div class="wrap vgrid">
+    <div>
+      <div class="card">
+        <h3>Seven days of funding</h3>
+        <p class="lead">Each bar is one hour, shown as a yearly rate. Above the line, shorts got paid.</p>
+        <div class="chart"><svg id="fchart" role="img" aria-label="Hourly funding rate for the last seven days"></svg><div class="tt" id="tt"></div></div>
+        <p class="demo" id="fsum" style="margin-top:12px"></p>
+      </div>
+      <div class="card">
+        <h3>The two legs</h3>
+        <p class="lead">Sized from the amount in the form. The token and the short move in opposite directions, so price exposure stays near zero.</p>
+        <div class="bal" id="bal"></div>
+      </div>
+    </div>
+    <aside>
+      <form class="card" id="dform" novalidate>
+        <div class="tabs" role="tablist" aria-label="Deposit or withdraw">
+          <button type="button" role="tab" data-m="dep" aria-selected="true">Deposit</button>
+          <button type="button" role="tab" data-m="wd" aria-selected="false">Withdraw</button>
+        </div>
+        <label class="lb" for="amt">Amount</label>
+        <div class="field"><input id="amt" name="amount" inputmode="decimal" autocomplete="off" value="1000"><span>USDC</span></div>
+        <div class="chips"><button type="button" data-v="100">100</button><button type="button" data-v="1000">1,000</button><button type="button" data-v="10000">10,000</button><button type="button" data-v="50000">50,000</button></div>
+        <div class="lines">
+          <div><span>Buys the stock token</span><b id="lspot"></b></div>
+          <div><span>Tokens at the ask</span><b id="ltok"></b></div>
+          <div><span>Perp margin</span><b id="lmargin"></b></div>
+          <div><span id="lyl"></span><b id="lyear" class="up"></b></div>
+        </div>
+        <button class="btn moon" id="go" type="submit">Deposit (demo)</button>
+        <p class="note" id="note" role="status"></p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head"><h2>When the vault stops.</h2><p>Three checks run before every rebalance. Halts and multipliers come from the stock token feed.</p></div>
+    <div class="guard">
+      <div><b>Trading halts</b><p>If the stock or its token stops trading, the vault stops adding or trimming until both sides reopen.</p><span class="st" id="gh">trading</span></div>
+      <div><b>Corporate actions</b><p>Splits and dividends change what one token is worth. The vault reads the token’s multiplier and resizes the short to match.</p><span class="st" id="gm"></span></div>
+      <div><b>Funding floor</b><p>If the 7-day rate drops under 2% a year, the vault unwinds to USDC instead of paying to stay in.</p><span class="st" id="gf"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div>
+    <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
+    <p style="margin-top:14px">siesta is independent and not affiliated with Robinhood Markets, Inc. Prices come from the public stock token feed. Funding, APRs and deposits on this site are demo numbers: no vault is open, and nothing here is an offer or advice.</p>
+  </div>
+  <nav aria-label="Footer"><a href="vaults.html">Vaults</a><a href="how.html">How it works</a><a href="vault.html#nvda">NVDA vault</a></nav>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/vault.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
