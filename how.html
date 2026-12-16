@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How siesta works</title>
+<meta name="claude:search" content="Explains how siesta, a funding-rate vault for stock tokens, works: hold the token, short its perp, collect funding, rebalance, withdraw. Opens on a painted moon drawn in dithered dots that bursts into streaks as you scroll, then walks through each step, a worked $10,000 example as bars, and common questions. Similar to a basis-trade or delta-neutral explainer.">
+<meta name="description" content="A funding-rate vault for stock tokens: hold the token, short its perp, keep the funding.">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
+  <a class="l" href="vaults.html">Vaults</a>
+  <a class="l hide-s" href="how.html" aria-current="page">How it works</a>
+  <a class="btn moon" href="vault.html#nvda">Open a vault</a>
+</header>
+<main>
+<section class="dith">
+  <div class="st">
+    <canvas data-src="assets/art/moon.jpg" aria-hidden="true"></canvas>
+    <div class="cp one"><h1>The trade, slowly.</h1><p>Two positions that cancel each other out, and one payment that doesn’t. Scroll to take the price away.</p></div>
+    <div class="cp two"><h2>What’s left is the rate.</h2><p>With price gone, funding is the whole return. It moves every hour and sometimes turns against you.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>From deposit to withdrawal.</h2></div>
+    <div class="steps">
+      <div><h3>You deposit USDC</h3><p>Into one vault per stock. You get shares in return, and the vault handles the rest.</p></div>
+      <div><h3>It buys the token</h3><p>Most of the deposit buys the stock token on Robinhood Chain and holds it.</p></div>
+      <div><h3>It shorts the perp</h3><p>The rest posts margin for a short of the same size on a perp venue that lists the stock.</p><p>If the stock rises, the token gains what the short loses. If it falls, the reverse. Either way the vault’s value barely moves.</p></div>
+      <div><h3>It collects funding</h3><p>Perps stay close to spot by making one side pay the other every hour. When longs pay shorts, the vault earns it. That rate, minus costs, becomes your yield.</p></div>
+      <div><h3>It rebalances</h3><p>Price moves pull the two legs apart. The vault trims and tops up so the token and the short stay equal, and the margin stays safe.</p></div>
+      <div><h3>You withdraw</h3><p>Shares redeem for USDC at the vault’s value: both legs plus the funding collected.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head"><h2>$10,000 in the NVDA vault.</h2><p>A demo rate, worked through with real arithmetic.</p></div>
+    <div class="ex" id="ex"></div>
+    <p class="demo" id="exn" style="margin-top:18px"></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Questions.</h2></div>
+    <details><summary>Where does the yield come from?</summary><p>From traders who are long the perp. When more of the market wants to be long than short, longs pay shorts a funding fee to keep the perp near the token’s price. The vault always sits on the short side of that payment.</p></details>
+    <details><summary>What if funding turns negative?</summary><p>The vault pays instead of earning. Short dips are normal and the 7-day average absorbs them. If the 7-day rate falls under the floor, the vault unwinds to USDC and waits.</p></details>
+    <details><summary>Why stock tokens?</summary><p>They settle onchain, so the vault can hold, value and rebalance them without a broker in the loop, at any hour the token trades.</p></details>
+    <details><summary>Can I lose money?</summary><p>Yes. Negative funding, the two legs drifting apart in fast markets, a short squeezed faster than the vault can top up its margin, or a bug in any contract involved can all cost you.</p></details>
+    <details><summary>Is any of this live?</summary><p>The prices are. They come from the public stock token feed and refresh every 15 seconds on the hosted site. The vaults, deposits, funding history and APRs are demo numbers, and the deposit button moves nothing.</p></details>
+    <details><summary>What does it cost?</summary><p>Spreads on the way in and out, perp trading fees and rebalancing. The demo puts that at about 1.1% a year, shown as the “after costs” figure. Vault fees aren’t set yet.</p></details>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div>
+    <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
+    <p style="margin-top:14px">siesta is independent and not affiliated with Robinhood Markets, Inc. Prices come from the public stock token feed. Funding, APRs and deposits on this site are demo numbers: no vault is open, and nothing here is an offer or advice.</p>
+  </div>
+  <nav aria-label="Footer"><a href="vaults.html">Vaults</a><a href="how.html">How it works</a><a href="vault.html#nvda">NVDA vault</a></nav>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/dither.js"></script>
+<script src="assets/js/how.js"></script>
+</body>
+</html>
