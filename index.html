@@ -4,98 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>siesta</title>
-<meta name="claude:search" content="siesta is a funding-rate vault for stock tokens: it holds the token, shorts the same stock on a perp and keeps the funding payments. The home page opens on an oil-painted desert at night that melts into a dusk mesa as you scroll, then shows a live board of six stock vaults and an animated text-art hammock. Similar to delta-neutral or basis-trade yield vaults.">
-<meta name="description" content="A funding-rate vault for stock tokens: hold the token, short its perp, keep the funding.">
-<meta name="theme-color" content="#0e0b0a">
+<meta name="claude:search" content="siesta: funding-rate vaults for stock tokens, told as a western. A full-bleed palette-knife painting of a man napping in a hammock under an orange moon melts away on scroll into a painted story of two towns, with sliders for the crowd and the price, a live countdown to the next payment and a storm to summon. Then painted vault strips with real company logos and a live price board. Similar to Gray-style glass-tile landing pages.">
+<meta name="description" content="siesta: funding-rate vaults for stock tokens. Hold the token, short its perp, keep the hourly funding.">
+<meta name="theme-color" content="#0d0b0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/art/hero.jpg" as="image">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
-<header class="nav">
-  <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
-  <a class="l" href="vaults.html">Vaults</a>
-  <a class="l hide-s" href="how.html">How it works</a>
-  <a class="btn moon" href="vault.html#nvda">Open a vault</a>
-</header>
+<body data-intro="assets/art/hero.jpg">
+<header class="hdr"><nav class="nav" aria-label="Main"><a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><b>siesta</b></a><a class="go" href="app.html">Launch app</a><a href="index.html#story">Story</a><a href="index.html#vaults">Vaults</a><a href="how.html">How it works</a></nav></header>
 <main>
 <section class="melt" id="melt">
   <div class="melt-stick">
-    <img class="fb a" src="assets/art/hero.jpg" alt="Painting of a figure napping in a hammock strung between two saguaros under a large orange moon">
+    <img class="fb a" src="assets/art/hero.jpg" alt="Palette-knife painting: a man naps in a striped hammock between two saguaros under a huge orange moon, a lantern at his feet and two lit towns on the horizon">
     <img class="fb b" src="assets/art/mesaw.jpg" alt="Painting of two red mesas at dusk with a lone rider">
     <canvas aria-hidden="true"></canvas>
-    <div class="mc a">
-      <h1>the market argues. you nap.</h1>
-      <p class="sub">siesta holds a stock token, shorts the same stock’s perp, and keeps the funding. Price moves cancel out. The rate keeps paying.</p>
-      <div class="row"><a class="btn" href="vaults.html">See the vaults</a><a class="btn ghost" href="how.html">How it works</a></div>
+    <div class="hero-live" id="heroLive" aria-label="Live stock token prices"></div>
+    <div class="hero-c mc a">
+      <div class="t"><h1 data-split>the market argues. you nap.</h1><p class="after">Funding-rate vaults for stock tokens. Hold the token, short its perp, keep the toll the crowd pays every hour.</p></div>
+      <div class="tiles after"><a class="tile moon" href="app.html">Launch app<small>demo wallet inside</small></a><a class="tile dn" href="#story">Read the story<small>six short chapters</small></a></div>
     </div>
-    <div class="mc b">
-      <h2>Two legs, one hammock.</h2>
-      <p class="sub">Spot and perps already trade the same stocks, and nothing joins them. siesta ties one end to each and lies down in the middle.</p>
-      <div class="legs">
-        <div><b>Hold</b><p>Your deposit buys the stock token and keeps it.</p></div>
-        <div><b>Short</b><p>A perp short of the same size, so price moves cancel.</p></div>
-        <div><b>Collect</b><p>When longs pay shorts, the vault keeps it. Every hour.</p></div>
-      </div>
+    <div class="hero-c mc b">
+      <div class="t"><h2>Out west, somebody’s asleep.</h2><p>Everyone in the valley is trading. One man is napping, and he’s doing better than most of them.</p></div>
+      <div class="tiles"><a class="tile cream dn" href="#story">Find out how</a></div>
     </div>
     <span class="hint" aria-hidden="true">scroll</span>
   </div>
 </section>
+<div class="ticker" aria-label="Live prices and demo APRs"></div>
 
-<section class="band" id="board">
+<section class="story" id="story">
+  <div class="stage-w"><svg id="stage" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A painted desert valley at night: the town of Spot on the left, the town of Perps on the right, two saguaros between them under a large orange moon">
+<defs>
+ <radialGradient id="glow"><stop offset=".5" stop-color="#ec7a40" stop-opacity=".26"/><stop offset="1" stop-color="#ec7a40" stop-opacity="0"/></radialGradient>
+ <filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<image href="assets/art/st_sky.jpg" x="-400" y="-300" width="1600" height="1000" preserveAspectRatio="none"/><image href="assets/art/st_day.jpg" x="-400" y="-300" width="1600" height="1000" preserveAspectRatio="none" id="skyday" opacity="0"/>
+<g id="stars"></g>
+<g id="orb"><circle cx="400" cy="300" r="250" fill="url(#glow)"/><image href="assets/art/st_moon.webp" x="213.3" y="113.3" width="373.4" height="373.4"/></g>
+<image href="assets/art/st_front.webp" x="-400" y="-300" width="1600" height="1000" preserveAspectRatio="none"/>
+<g id="spot" class="town" tabindex="0" role="button" aria-label="Visit Spot"><rect x="0" y="320" width="250" height="150" fill="transparent"/><text x="118" y="352" text-anchor="middle" fill="#f2e9d6" font-family="Faculty Glyphic" font-size="21">Spot</text></g>
+<g id="perps" class="town" tabindex="0" role="button" aria-label="Visit Perps"><rect x="560" y="320" width="240" height="150" fill="transparent"/><text x="690" y="352" text-anchor="middle" fill="#f2e9d6" font-family="Faculty Glyphic" font-size="21">Perps</text></g>
+<g id="crowdg" filter="url(#rough)"><g class="fig" transform="translate(590.0 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(599.4 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(608.8 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(618.2 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(627.6 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(637.0 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(646.4 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(655.8 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(665.2 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(674.6 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(684.0 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(693.4 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(702.8 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(712.2 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(721.6 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(731.0 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(740.4 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(749.8 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(759.2 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g><g class="fig" transform="translate(768.6 0)"><circle cx="0" cy="446" r="3.8"/><rect x="-3.4" y="451" width="6.8" height="16" rx="3"/></g></g>
+<g id="rig" opacity="0" filter="url(#rough)">
+ <circle id="kl" r="6" fill="#cdb791"/><circle id="kr" r="6" fill="#cdb791"/>
+ <path id="ham" fill="none" stroke="#e6d6b8" stroke-width="12" stroke-linecap="round"/>
+ <path id="ham2" fill="none" stroke="#b8532a" stroke-width="3" stroke-dasharray="10 8"/>
+ <g id="drifter"><g id="dbody" fill="#120d0b">
+  <path d="M-62 -14C-30 -2 10 2 44 -6L48 6C14 16 -30 12 -64 0Z"/>
+  <path d="M24 -4L40 -34L58 -4Z"/>
+  <path d="M-8 2L-14 40" stroke="#120d0b" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="-66" cy="-16" r="11"/>
+  <g id="hat"><ellipse cx="-62" cy="-27" rx="30" ry="6"/><path d="M-78 -28C-76 -46 -50 -46 -48 -28Z"/></g>
+ </g></g>
+</g>
+<g id="coins" fill="#f3c27a" stroke="#b8532a" stroke-width="1.2" filter="url(#rough)"><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/><circle class="coin" r="5" cx="-50" cy="-50"/></g>
+<g id="tags" opacity="0"><g transform="translate(130 238)"><rect x="-80" y="-30" width="160" height="54" rx="8" fill="#0e0b0a" fill-opacity=".86" stroke="#5a4030"/><image href="assets/logos/NVDA.png" x="-68" y="-18" width="30" height="30"/><text x="12" y="-8" text-anchor="middle" fill="#a8998a" font-size="12" font-family="Geist Mono">NVDA token</text><text id="tagL" x="12" y="14" text-anchor="middle" fill="#f2e9d6" font-size="18" font-family="Geist Mono">–</text></g><g transform="translate(672 238)"><rect x="-80" y="-30" width="160" height="54" rx="8" fill="#0e0b0a" fill-opacity=".86" stroke="#5a4030"/><image href="assets/logos/NVDA.png" x="-68" y="-18" width="30" height="30"/><text x="12" y="-8" text-anchor="middle" fill="#a8998a" font-size="12" font-family="Geist Mono">NVDA perp</text><text id="tagR" x="12" y="14" text-anchor="middle" fill="#f2e9d6" font-size="18" font-family="Geist Mono">–</text></g></g>
+<g id="storm" opacity="0"><image href="assets/art/st_cloud.webp" x="-400" y="-300" width="1600" height="1000" preserveAspectRatio="none"/><rect x="-400" y="-300" width="1600" height="1000" fill="#0b0a0c" opacity=".35"/>
+ <g id="rain" stroke="#7fa6d6" stroke-width="1.6" opacity=".55"><path d="M341 -24l-10 26"/><path d="M-178 341l-10 26"/><path d="M-390 72l-10 26"/><path d="M1037 -240l-10 26"/><path d="M487 156l-10 26"/><path d="M-335 -20l-10 26"/><path d="M726 34l-10 26"/><path d="M760 -184l-10 26"/><path d="M-19 -218l-10 26"/><path d="M410 384l-10 26"/><path d="M545 273l-10 26"/><path d="M214 252l-10 26"/><path d="M-237 -85l-10 26"/><path d="M679 237l-10 26"/><path d="M275 -235l-10 26"/><path d="M27 -145l-10 26"/><path d="M50 299l-10 26"/><path d="M-81 356l-10 26"/><path d="M1007 -259l-10 26"/><path d="M206 64l-10 26"/><path d="M-362 14l-10 26"/><path d="M1050 -217l-10 26"/><path d="M555 -210l-10 26"/><path d="M526 363l-10 26"/><path d="M-75 -294l-10 26"/><path d="M-266 99l-10 26"/><path d="M-372 -237l-10 26"/><path d="M395 381l-10 26"/><path d="M272 -5l-10 26"/><path d="M622 -231l-10 26"/><path d="M528 -172l-10 26"/><path d="M574 409l-10 26"/><path d="M-313 111l-10 26"/><path d="M570 -190l-10 26"/><path d="M29 436l-10 26"/><path d="M1197 -210l-10 26"/><path d="M729 404l-10 26"/><path d="M-21 152l-10 26"/><path d="M-331 -29l-10 26"/><path d="M679 137l-10 26"/><path d="M839 -236l-10 26"/><path d="M156 339l-10 26"/><path d="M535 34l-10 26"/><path d="M243 430l-10 26"/><path d="M519 -286l-10 26"/><path d="M879 -57l-10 26"/><path d="M294 -142l-10 26"/><path d="M310 -60l-10 26"/><path d="M-258 166l-10 26"/><path d="M-235 280l-10 26"/><path d="M-359 278l-10 26"/><path d="M892 68l-10 26"/><path d="M735 -116l-10 26"/><path d="M780 15l-10 26"/><path d="M-30 413l-10 26"/><path d="M241 -24l-10 26"/><path d="M976 -27l-10 26"/><path d="M668 -173l-10 26"/><path d="M949 -108l-10 26"/><path d="M-319 422l-10 26"/><path d="M-124 400l-10 26"/><path d="M1178 149l-10 26"/><path d="M-381 -255l-10 26"/><path d="M-66 -12l-10 26"/><path d="M578 415l-10 26"/><path d="M167 -196l-10 26"/><path d="M499 -198l-10 26"/><path d="M-261 111l-10 26"/><path d="M714 -251l-10 26"/><path d="M322 221l-10 26"/><path d="M823 -17l-10 26"/><path d="M1019 -175l-10 26"/><path d="M745 271l-10 26"/><path d="M1008 66l-10 26"/><path d="M-241 -264l-10 26"/><path d="M446 -172l-10 26"/><path d="M607 -238l-10 26"/><path d="M848 -135l-10 26"/><path d="M-379 -170l-10 26"/><path d="M331 114l-10 26"/><path d="M221 -172l-10 26"/><path d="M371 400l-10 26"/><path d="M457 397l-10 26"/><path d="M-354 435l-10 26"/><path d="M1022 103l-10 26"/><path d="M438 97l-10 26"/><path d="M1055 -251l-10 26"/><path d="M628 101l-10 26"/><path d="M81 236l-10 26"/><path d="M753 -224l-10 26"/><path d="M719 36l-10 26"/><path d="M384 171l-10 26"/><path d="M-315 146l-10 26"/><path d="M197 350l-10 26"/><path d="M-30 309l-10 26"/><path d="M767 162l-10 26"/><path d="M1001 -273l-10 26"/><path d="M555 154l-10 26"/><path d="M685 1l-10 26"/><path d="M-290 -160l-10 26"/><path d="M573 -166l-10 26"/><path d="M-296 -37l-10 26"/><path d="M352 96l-10 26"/><path d="M-358 274l-10 26"/><path d="M134 279l-10 26"/><path d="M-386 406l-10 26"/><path d="M544 423l-10 26"/><path d="M1178 316l-10 26"/><path d="M-230 -42l-10 26"/><path d="M-30 277l-10 26"/><path d="M-93 -136l-10 26"/><path d="M-223 -211l-10 26"/><path d="M1101 422l-10 26"/><path d="M196 248l-10 26"/><path d="M348 86l-10 26"/><path d="M191 170l-10 26"/><path d="M-22 -110l-10 26"/><path d="M429 -154l-10 26"/><path d="M303 398l-10 26"/><path d="M-364 -224l-10 26"/><path d="M880 -257l-10 26"/><path d="M2 330l-10 26"/><path d="M568 -137l-10 26"/><path d="M-306 -96l-10 26"/><path d="M80 292l-10 26"/><path d="M1161 282l-10 26"/><path d="M1043 389l-10 26"/><path d="M1003 381l-10 26"/><path d="M1148 -230l-10 26"/><path d="M108 -117l-10 26"/><path d="M567 64l-10 26"/><path d="M155 319l-10 26"/><path d="M239 -145l-10 26"/><path d="M42 42l-10 26"/><path d="M577 121l-10 26"/><path d="M304 -162l-10 26"/><path d="M243 -59l-10 26"/><path d="M-127 102l-10 26"/><path d="M-98 227l-10 26"/><path d="M654 -198l-10 26"/><path d="M601 -50l-10 26"/><path d="M315 149l-10 26"/><path d="M819 354l-10 26"/><path d="M774 -144l-10 26"/><path d="M467 -52l-10 26"/><path d="M-369 109l-10 26"/><path d="M353 342l-10 26"/><path d="M118 317l-10 26"/><path d="M423 -227l-10 26"/><path d="M747 -89l-10 26"/></g><rect id="flash" x="-700" y="-900" width="2200" height="2000" fill="#f2e9d6" opacity="0"/></g>
+<g id="pooltag" style="opacity:0;transition:opacity .5s" transform="translate(400 120)"><rect x="-118" y="-24" width="236" height="48" rx="8" fill="#0e0b0a" fill-opacity=".86" stroke="#ec7a40"/><text id="poolT" y="6" text-anchor="middle" fill="#f2e9d6" font-size="15" font-family="Geist Mono">pool $4.82M</text></g>
+<g id="usdc" opacity="0" transform="translate(400 444)"><rect x="-34" y="-20" width="68" height="40" rx="5" fill="#2a1d17" stroke="#cdb791"/><text y="6" text-anchor="middle" fill="#f2e9d6" font-size="13" font-family="Geist Mono">USDC</text></g>
+</svg></div>
+  <div class="chaps"><article class="chap" id="ch0"><div class="panel"><p class="n">Prologue</p><h2>Two towns, one valley.</h2><p>Spot holds stock tokens. Perps bets on the same stocks with borrowed money. Nobody ever built a road between them.</p></div></article><article class="chap" id="ch1"><div class="panel"><p class="n">Chapter one</p><h2>Visit both.</h2><p>Same stock, two prices. Spot’s comes from the token feed. Perps runs a little hot.</p><div class=ctl><div class="tiles"><button class="pill" type="button" data-visit="spot" aria-pressed="false">Visit Spot</button><button class="pill" type="button" data-visit="perps" aria-pressed="false">Visit Perps</button></div><p class="say" id="visitOut" aria-live="polite"></p></div></div></article><article class="chap" id="ch2"><div class="panel"><p class="n">Chapter two</p><h2>The toll.</h2><p>Whichever side of Perps is crowded pays the other side, every hour. Most days the longs pay.</p><div class=ctl><label class="lb" for="crowd">How hard the crowd leans <b id="crowdV">64% long</b></label><input type="range" id="crowd" min="30" max="90" value="64"><div class="outs"><div><b id="tollH"></b><span>toll an hour</span></div><div><b id="tollY"></b><span>over a year</span></div><div><b id="tollW" style="font-size:16px;line-height:1.15"></b><span>direction</span></div></div></div></div></article><article class="chap" id="ch3"><div class="panel"><p class="n">Chapter three</p><h2>The rope.</h2><p>A drifter bought $8,000 of the token in Spot, shorted the same in Perps on $2,000 of margin, and tied a hammock between them. Drag the price.</p><div class=ctl><label class="lb" for="move">Move NVDA <b id="moveV">+0%</b></label><input type="range" id="move" min="-40" max="40" value="0"><div class="outs"><div><b id="legT"></b><span>token in Spot</span></div><div><b id="legS"></b><span>short in Perps</span></div><div><b id="legV"></b><span>his stake</span></div></div><div class="gauge" aria-hidden="true"><i id="mh"></i></div><p class="say" id="mhV"></p><button class="pill moon" id="rebal" type="button" hidden>Rebalance</button><p class="say" id="rbn" aria-live="polite"></p></div></div></article><article class="chap" id="ch4"><div class="panel"><p class="n">Chapter four</p><h2>The nap.</h2><p>Then he tipped his hat over his eyes. The crowd pays the toll into it every hour. The next one lands in</p><div class=ctl><div class="cd" id="cd">--:--</div><div style="margin-top:14px"><label class="lb" for="dep">Lie down with</label><div class="field"><input id="dep" inputmode="decimal" value="10000" autocomplete="off"><span>USDC</span></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="pill moon" id="ff" type="button">Sleep through last week</button><b id="ffE" style="font:500 26px var(--sans);letter-spacing:-.03em">+$0.00</b></div><div class="strip" id="ffN" aria-hidden="true"></div><p class="say demo" id="ffT">168 hourly tolls on NVDA, demo rates</p></div></div></article><article class="chap" id="ch5"><div class="panel"><p class="n">Chapter five</p><h2>Weather.</h2><p>Some weeks the crowd turns and the toll runs backwards. He wakes up for that.</p><div class=ctl><button class="pill moon" id="wxbtn" type="button" aria-pressed="false">Bring the weather</button><ol id="wx"><li>The toll flips. Shorts pay longs, and the hat empties.</li><li>The 7-day rate falls under 2% a year.</li><li>He unties the rope: token sold, short closed.</li><li>He waits it out in USDC.</li></ol><div class="tiles" id="rk" style="margin-top:14px"><button class="pill" type="button" data-k="drift" aria-pressed="false">Legs drift</button><button class="pill" type="button" data-k="squeeze" aria-pressed="false">Short squeeze</button><button class="pill" type="button" data-k="code" aria-pressed="false">Code</button></div><p class="say" id="rkOut" aria-live="polite"></p></div></div></article><article class="chap" id="ch6"><div class="panel"><p class="n">Chapter six</p><h2>Room in the hammock.</h2><p>Word got around. The hammock became a vault: every deposit hangs on one rope, and every toll is split by share.</p><div class=ctl><label class="lb" for="share">If you lie down with <b id="shareV"></b></label><input type="range" id="share" min="0" max="100" value="67"><div class="outs"><div><b id="shP"></b><span>your share</span></div><div><b id="shT"></b><span>your next toll</span></div><div><b id="shY"></b><span>a year, demo</span></div></div><div class="tiles" style="margin-top:16px"><a class="tile moon" href="app.html">Launch app<small>demo wallet inside</small></a><a class="tile dn" href="#vaults">See the vaults</a></div></div></div></article></div>
+</section>
+<div id="chnav" aria-hidden="true"><span id="chname">Prologue</span><i><b id="chprog"></b></i></div>
+
+<section class="accw" id="vaults">
+  <div class="acc-head"><div class="acc-title"><h2>Six hammocks.</h2><p class="lede" style="margin-top:8px">One vault per stock token. Calm ones earn less and swing less; spicy ones ride a hotter crowd.</p></div>
+  <div class="filterbar" role="group" aria-label="Filter by temperament"><button class="pill" type="button" data-t="all" aria-pressed="true">All six</button><button class="pill" type="button" data-t="calm" aria-pressed="false">Calm</button><button class="pill" type="button" data-t="steady" aria-pressed="false">Steady</button><button class="pill" type="button" data-t="spicy" aria-pressed="false">Spicy</button></div></div>
+  <div class="acc" id="acc" aria-label="Vaults"></div>
+</section>
+
+<section class="sec" id="live">
   <div class="wrap">
-    <div class="head">
-      <h2>Six vaults, one per stock.</h2>
-      <p>Prices come from the stock token feed. Funding, APR and deposits are demo numbers until the vaults open.<br><span class="feed"><i></i><b>price snapshot</b></span></p>
-    </div>
-    <div class="board" id="brd" role="table" aria-label="Vaults"></div>
+    <div class="head" data-r><div><h2>Live from the token feed.</h2><p class="lede" style="margin-top:10px">Token prices are real. Funding, APR and deposits are demo numbers until the vaults open.</p></div><span class="feed"><i></i><b>price snapshot</b></span></div>
+    <div class="board rows" id="brd" role="table" aria-label="Vaults" data-r></div>
   </div>
 </section>
 
-<section class="band alt">
-  <div class="wrap lull">
-    <div>
-      <h2>Nothing to watch.</h2>
-      <p>With the legs cancelling out, the chart stops mattering. The vault rebalances in the background and funding lands every hour. Hover or tap the hammock to see the frame under the type.</p>
-      <a class="btn ghost" href="vault.html#nvda">Open the NVDA vault</a>
-    </div>
-    <div class="ascii" id="asc" tabindex="0" role="img" aria-label="Animated text drawing of a figure swaying in a hammock between two saguaros under the moon">
-      <pre aria-hidden="true"></pre><canvas aria-hidden="true"></canvas>
-      <span class="ct">01/12</span><span class="tip">hover or tap for the frame</span>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-r><h2>Three moves, every hour.</h2><a class="tile" href="how.html">Read the docs<small>the full mechanics</small></a></div>
+    <div class="trio" data-r>
+      <div class="card"><b>80%</b><div><h3>Hold</h3><p class="mute" style="margin-top:6px">Most of your deposit buys the stock token and keeps it.</p></div></div>
+      <div class="card"><b>1 : 1</b><div><h3>Short</h3><p class="mute" style="margin-top:6px">The rest backs a perp short of the same size, so price moves cancel.</p></div></div>
+      <div class="card"><b>24×</b><div><h3>Collect</h3><p class="mute" style="margin-top:6px">A day, the toll lands in the vault and is split by share.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="sec" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2>Where the nap ends.</h2><p>Price risk mostly cancels. These don’t.</p></div>
-    <div class="risks">
-      <div><b>Funding flips</b><p>When the crowd turns bearish, shorts pay longs. The vault pays too, until it steps aside.</p></div>
-      <div><b>Legs drift</b><p>Token and perp prices can part for a while, mostly around opens, closes and news.</p></div>
-      <div><b>Margin calls</b><p>A sharp rally drains the short’s margin. Rebalancing has to get there first.</p></div>
-      <div><b>Code</b><p>The token, the perp venue and the vault all run on contracts. Any of them can break.</p></div>
+    <div class="head" data-r><h2>Where the nap ends.</h2><p class="lede">Price risk mostly cancels. These don’t.</p></div>
+    <div class="quad" data-r>
+      <div class="card"><h3>Funding flips</h3><p>When the crowd turns bearish, shorts pay longs. The vault pays too, until it steps aside.</p></div>
+      <div class="card"><h3>Legs drift</h3><p>Token and perp can trade apart around opens, closes and news.</p></div>
+      <div class="card"><h3>Short squeeze</h3><p>A sharp rally drains the short’s margin. Rebalancing has to get there first.</p></div>
+      <div class="card"><h3>Code</h3><p>The token, the perp venue and the vault all run on contracts. Any of them can break.</p></div>
     </div>
   </div>
 </section>
 
 <section class="end">
   <img src="assets/art/road_w.jpg" alt="" loading="lazy">
-  <div class="wrap band"><h2>Pick a stock. Lie down.</h2><a class="btn moon" href="vaults.html">See the vaults</a></div>
+  <div class="wrap" data-r><h2>Pick a stock.<br>Lie down.</h2><div class="tiles"><a class="tile moon" href="app.html">Launch app<small>demo wallet inside</small></a><a class="tile" href="how.html">How it works</a></div></div>
 </section>
 </main>
 <footer class="foot">
   <div>
-    <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><span>siesta</span></a>
-    <p style="margin-top:14px">siesta is independent and not affiliated with Robinhood Markets, Inc. Prices come from the public stock token feed. Funding, APRs and deposits on this site are demo numbers: no vault is open, and nothing here is an offer or advice.</p>
+    <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><b>siesta</b></a>
+    <p>siesta is independent and not affiliated with Robinhood Markets, Inc. Token prices come from the public stock token feed. Funding, APRs, deposits and the demo wallet are demo numbers: no vault is open and nothing here is an offer or advice. Company logos identify each stock and belong to their owners.</p>
   </div>
-  <nav aria-label="Footer"><a href="vaults.html">Vaults</a><a href="how.html">How it works</a><a href="vault.html#nvda">NVDA vault</a></nav>
+  <nav aria-label="Footer"><a class="pill" href="app.html">Launch app</a><a class="pill" href="how.html">How it works</a><a class="pill" href="index.html#story">Story</a></nav>
 </footer>
 <script src="assets/js/common.js"></script>
+<script src="assets/js/intro.js"></script>
 <script src="assets/js/melt.js"></script>
+<script src="assets/js/story.js"></script>
 <script src="assets/js/board.js"></script>
-<script src="assets/js/ascii.js"></script>
-<script>{ mountBoard(document.getElementById('brd')); mountAscii(document.getElementById('asc')); }</script>
+<script src="assets/js/accordion.js"></script>
+<script src="assets/js/fx.js"></script>
+<script>{
+  const acc = document.getElementById('acc'), brd = document.getElementById('brd');
+  mountAccordion(acc); mountBoard(brd);
+  document.querySelectorAll('.filterbar button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filterbar button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    acc.filter(b.dataset.t); brd.filter(b.dataset.t);
+  }));
+  const hl = document.getElementById('heroLive');
+  hl.innerHTML = SI.VAULTS.slice(0, 4).map(v => `<a href="app.html#${v.s.toLowerCase()}"><img src="${SI.logo(v.s)}" alt=""><span>${v.s}</span><b data-p="${v.s}">–</b></a>`).join('');
+  SI.onPrices(px => hl.querySelectorAll('[data-p]').forEach(b => { const p = px[b.dataset.p]; if (p) b.textContent = SI.usd(p.mid); }));
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
