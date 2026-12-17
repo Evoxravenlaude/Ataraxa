@@ -1,8 +1,11 @@
 # siesta
 
-Static multi-page site: `index.html`, `vaults.html`, `vault.html#<ticker>`, `how.html`.
+Funding-rate vaults for stock tokens, as a static site:
 
-Deploy on Vercel as-is (framework preset: Other, no build step). `api/market.js` is a serverless function that proxies the public stock token price feed; on the hosted site prices refresh every 15 seconds. Without it, the pages fall back to the price snapshot in `assets/js/common.js`.
+- `index.html` – landing: painted hero (liquid melt on scroll), the story in six chapters over a painted stage, vault strips, live board.
+- `app.html` – the demo app: demo wallet (25,000 demo USDC, kept in the browser), vaults, vault detail, deposit and withdraw flow, portfolio, activity. Routes: `#vaults`, `#portfolio`, `#activity`, `#nvda` … `#amzn`.
+- `how.html` – the docs.
 
-Funding, APRs, deposits and funding history are demo numbers (`assets/js/common.js`, `VAULTS` and `funding()`).
-Artwork lives in `assets/art/`; swap any file for a new painting with the same name and proportions.
+Deploy on Vercel as-is (framework preset: Other, no build step). `api/market.js` proxies the public stock token price feed, so prices are live on the hosted site; without it the pages use the snapshot in `assets/js/common.js`.
+
+Funding, APRs, deposits and the demo wallet are demo numbers. Artwork in `assets/art/` is painted in code (palette-knife style). Company logos in `assets/logos/` come from the open nvstly/icons ticker set and identify each stock. Fonts: Geist, Geist Mono, Faculty Glyphic (SIL OFL).
