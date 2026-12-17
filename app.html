@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>siesta app</title>
+<meta name="claude:search" content="The siesta app, a demo of funding-rate vaults for stock tokens. Connect a demo wallet with 25,000 demo USDC, browse six vault cards with painted covers, real company logos, live token prices and funding sparklines, open a vault to see its funding chart, simulator and the two legs, deposit or withdraw through a review and confirm flow, then watch positions earn in the portfolio and the activity feed. Similar to a DeFi vault dashboard.">
+<meta name="description" content="siesta: funding-rate vaults for stock tokens. Hold the token, short its perp, keep the hourly funding.">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-intro="assets/art/moonc.jpg">
+<header class="hdr"><nav class="nav" aria-label="Main"><a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><b>siesta</b></a><a href="how.html">Docs</a><a href="#vaults" data-route="vaults">Vaults</a><a href="#portfolio" data-route="portfolio">Portfolio</a><a href="#activity" data-route="activity">Activity</a></nav><div class="side" style="position:relative"><button class="pill moon" id="wallet" type="button">Connect demo wallet</button><div class="menu" id="wmenu" hidden></div></div></header>
+<main class="app wrap" id="view" aria-live="polite"></main>
+<div class="modal" id="modal" hidden></div>
+<footer class="foot">
+  <div>
+    <a class="brand" href="index.html" aria-label="siesta, home"><img src="assets/logo.svg" alt=""><b>siesta</b></a>
+    <p>siesta is independent and not affiliated with Robinhood Markets, Inc. Token prices come from the public stock token feed. Funding, APRs, deposits and the demo wallet are demo numbers: no vault is open and nothing here is an offer or advice. Company logos identify each stock and belong to their owners.</p>
+  </div>
+  <nav aria-label="Footer"><a class="pill" href="app.html">Launch app</a><a class="pill" href="how.html">How it works</a><a class="pill" href="index.html#story">Story</a></nav>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/intro.js"></script>
+<script src="assets/js/board.js"></script>
+<script src="assets/js/ascii.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/fx.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
