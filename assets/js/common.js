@@ -1,12 +1,12 @@
 // siesta: shared data, prices, demo funding and formatting.
 window.SI = (() => {
   const VAULTS = [
-    { s: 'NVDA', n: 'NVIDIA', art: 'moonc', apr: 16.8, tvl: 4.82e6, cap: 10e6, ch: 's' },
-    { s: 'TSLA', n: 'Tesla', art: 'road', apr: 21.4, tvl: 6.31e6, cap: 10e6, ch: 'i' },
-    { s: 'AAPL', n: 'Apple', art: 'dunes', apr: 9.6, tvl: 2.14e6, cap: 10e6, ch: 'e' },
-    { s: 'MSFT', n: 'Microsoft', art: 'sky', apr: 8.9, tvl: 1.77e6, cap: 10e6, ch: 's' },
-    { s: 'META', n: 'Meta Platforms', art: 'skyline', apr: 12.7, tvl: 3.05e6, cap: 10e6, ch: 't' },
-    { s: 'AMZN', n: 'Amazon', art: 'mesa', apr: 11.3, tvl: 2.66e6, cap: 10e6, ch: 'a' },
+    { s: 'NVDA', n: 'NVIDIA', art: 'moonc', t: 'spicy', apr: 16.8, tvl: 4.82e6, cap: 10e6, ch: 's' },
+    { s: 'TSLA', n: 'Tesla', art: 'road', t: 'spicy', apr: 21.4, tvl: 6.31e6, cap: 10e6, ch: 'i' },
+    { s: 'AAPL', n: 'Apple', art: 'dunes', t: 'calm', apr: 9.6, tvl: 2.14e6, cap: 10e6, ch: 'e' },
+    { s: 'MSFT', n: 'Microsoft', art: 'sky', t: 'calm', apr: 8.9, tvl: 1.77e6, cap: 10e6, ch: 's' },
+    { s: 'META', n: 'Meta Platforms', art: 'skyline', t: 'steady', apr: 12.7, tvl: 3.05e6, cap: 10e6, ch: 't' },
+    { s: 'AMZN', n: 'Amazon', art: 'mesa', t: 'steady', apr: 11.3, tvl: 2.66e6, cap: 10e6, ch: 'a' },
   ];
   // Last prices read from Robinhood's public stock token feed, used when the live feed can't be reached.
   const SNAP = { at: '2026-12-16T23:17:55Z', q: { NVDA: [125.74, 125.75, 1.00188], TSLA: [365.15, 365.4, 1], AAPL: [327.23, 327.35, 1.00109], MSFT: [424.3, 424.53, 1.00174], META: [679.21, 679.96, 1.00107], AMZN: [250.85, 251, 1] } };
@@ -60,6 +60,7 @@ window.SI = (() => {
     });
   }
 
+  const logo = s => 'assets/logos/' + s + '.png';
   const usd = (x, d = 2) => '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const big = x => x >= 1e6 ? '$' + (x / 1e6).toFixed(2).replace(/\.00$/, '') + 'M' : x >= 1e3 ? '$' + (x / 1e3).toFixed(1) + 'k' : usd(x);
   const pct = (x, d = 1) => (x > 0 ? '' : '') + x.toFixed(d) + '%';
@@ -71,5 +72,5 @@ window.SI = (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   setTimeout(poll, 0);
-  return { VAULTS, SNAP, funding, stats, onPrices, usd, big, pct, esc, reduced, get live() { return live; } };
+  return { VAULTS, SNAP, funding, stats, onPrices, logo, usd, big, pct, esc, reduced, get live() { return live; } };
 })();
