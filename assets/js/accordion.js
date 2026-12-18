@@ -1,10 +1,10 @@
-// Image accordion: six painted strips spell siesta. The one under the cursor opens; its letter grows.
+// Image accordion: six painted strips spell Astra, then the mark. The one under the cursor opens; its letter grows.
 window.mountAccordion = (el) => {
-  const W = 'siesta';
+  const W = 'Astra', MARK = '<svg viewBox="14 14 72 74" style="display:block;width:.66em;height:.68em"><path d="M24 24L50 80L76 24" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 38C41 53 59 53 69.5 38" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><g fill="currentColor"><circle cx="24" cy="24" r="8.5"/><circle cx="76" cy="24" r="8.5"/><circle cx="50" cy="41.5" r="6"/></g></svg>';
   el.innerHTML = SI.VAULTS.map((v, i) => `
     <a href="app.html#${v.s.toLowerCase()}" data-s="${v.s}" aria-label="${SI.esc(v.n)} vault">
       <img src="assets/art/${v.art}.jpg" alt="" ${i > 1 ? 'loading="lazy"' : ''}>
-      <span class="L" aria-hidden="true">${W[i]}</span>
+      <span class="L" aria-hidden="true">${W[i] || MARK}</span>
       <span class="lg big"><img src="${SI.logo(v.s)}" alt=""></span>
       <span class="vl">${v.s}<span data-f="apr"></span></span>
       <div class="ov">
