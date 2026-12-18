@@ -1,4 +1,4 @@
-// Vercel serverless function: live stock-token prices for the siesta pages.
+// Vercel serverless function: live stock-token prices for the Astra pages.
 // Reads Robinhood Chain's public REST pricing API (read-only, no key) and returns one compact payload.
 // The upstream API doesn't send CORS headers, so browsers can't call it directly; this proxies and caches it.
 //
@@ -12,7 +12,7 @@ async function getJSON(path) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 6000);
   try {
-    const r = await fetch(BASE + path, { signal: ctrl.signal, headers: { accept: 'application/json', 'user-agent': 'siesta-site' } });
+    const r = await fetch(BASE + path, { signal: ctrl.signal, headers: { accept: 'application/json', 'user-agent': 'astra-site' } });
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return await r.json();
   } finally {
