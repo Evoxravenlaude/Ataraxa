@@ -1,4 +1,4 @@
-// Astra: shared data, prices, demo funding and formatting.
+// Ataraxa: shared data, prices, demo funding and formatting.
 window.SI = (() => {
   const VAULTS = [
     { s: 'NVDA', n: 'NVIDIA', art: 'moonc', t: 'spicy', apr: 16.8, tvl: 4.82e6, cap: 10e6, ch: 's' },
