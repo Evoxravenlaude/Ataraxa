@@ -1,4 +1,4 @@
-# Astra
+# Ataraxa
 
 Funding-rate vaults for stock tokens, as a static site:
 
