@@ -1,6 +1,6 @@
-// The Astra app: demo wallet, vaults, deposit and withdraw flow, positions and activity. Nothing here touches real money.
+// The Ataraxa app: demo wallet, vaults, deposit and withdraw flow, positions and activity. Nothing here touches real money.
 {
-  const $ = id => document.getElementById(id), view = $('view'), YEAR = 365 * 24 * 3600e3, KEY = 'astra-demo-v1';
+  const $ = id => document.getElementById(id), view = $('view'), YEAR = 365 * 24 * 3600e3, KEY = 'ataraxa-demo-v1';
   const fresh = () => ({ on: false, usdc: 25000, pos: {}, ev: [] });
   let st; try { st = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { st = fresh(); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -235,7 +235,7 @@
     const h = location.hash.slice(1).toLowerCase(), sym = h.toUpperCase();
     route = SI.VAULTS.some(v => v.s === sym) ? sym : ['portfolio', 'activity'].includes(h) ? h : 'vaults';
     document.querySelectorAll('[data-route]').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === (route.length <= 4 && route === route.toUpperCase() ? 'vaults' : route)));
-    document.title = route === 'vaults' ? 'Astra app · vaults' : route === 'portfolio' ? 'Astra app · portfolio' : route === 'activity' ? 'Astra app · activity' : `Astra app · ${route} vault`;
+    document.title = route === 'vaults' ? 'Ataraxa app · vaults' : route === 'portfolio' ? 'Ataraxa app · portfolio' : route === 'activity' ? 'Ataraxa app · activity' : `Ataraxa app · ${route} vault`;
     if (route === 'vaults') vaults(); else if (route === 'portfolio') portfolio(); else if (route === 'activity') activity(); else detail(route);
     view.querySelectorAll('input[type=range]').forEach(r => window.fillRange && fillRange(r) || r.addEventListener('input', () => window.fillRange && fillRange(r)));
   }

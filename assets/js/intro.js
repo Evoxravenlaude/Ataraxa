@@ -2,7 +2,7 @@
 // and the token prices load. Then the tiles fall away and the headline rises. Once per visit.
 {
   const root = document.documentElement, body = document.body;
-  let seen = false; try { seen = sessionStorage.getItem('astra-intro') === '1'; } catch (e) {}
+  let seen = false; try { seen = sessionStorage.getItem('ataraxa-intro') === '1'; } catch (e) {}
   const ready = () => body.classList.add('ready');
   // split headlines into words that rise in once the page is ready
   document.querySelectorAll('[data-split]').forEach(el => {
@@ -12,12 +12,12 @@
   });
   if (seen || SI.reduced) { ready(); }
   else {
-    try { sessionStorage.setItem('astra-intro', '1'); } catch (e) {}
+    try { sessionStorage.setItem('ataraxa-intro', '1'); } catch (e) {}
     const src = body.dataset.intro || 'assets/art/hero.jpg';
     const el = document.createElement('div'); el.id = 'intro'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = `<canvas></canvas><div class="in">
       <svg class="mk" viewBox="0 0 100 100"><path d="M24 24L50 80L76 24" pathLength="1"/><path class="bar" d="M30.5 38C41 53 59 53 69.5 38" pathLength="1"/><circle class="d1" cx="24" cy="24" r="8.5"/><circle class="d2" cx="76" cy="24" r="8.5"/><circle class="d3" cx="50" cy="41.5" r="6"/></svg>
-      <div class="wd">${'Astra'.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</div>
+      <div class="wd">${'Ataraxa'.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</div>
       <div class="ct"><b id="introN">0</b> of 6 stock tokens priced</div></div>`;
     body.append(el); root.classList.add('intro-on');
     const cv = el.querySelector('canvas'), g = cv.getContext('2d');
