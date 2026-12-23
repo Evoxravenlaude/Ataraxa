@@ -1,11 +1,39 @@
 # Ataraxa
 
-Funding-rate vaults for stock tokens, as a static site:
+Funding-rate vaults for stock tokens. Hold the token, short its perp, keep the hourly funding. Live at ataraxa.xyz.
 
-- `index.html` – landing: painted hero (liquid melt on scroll), the story in six chapters over a painted stage, vault strips, live board.
-- `app.html` – the demo app: demo wallet (25,000 demo USDC, kept in the browser), vaults, vault detail, deposit and withdraw flow, portfolio, activity. Routes: `#vaults`, `#portfolio`, `#activity`, `#nvda` … `#amzn`.
-- `how.html` – the docs.
+## The site
 
-Deploy on Vercel as-is (framework preset: Other, no build step). `api/market.js` proxies the public stock token price feed, so prices are live on the hosted site; without it the pages use the snapshot in `assets/js/common.js`.
+Static pages, no build step. Vercel serves the top of this repo as it is.
 
-Funding, APRs, deposits and the demo wallet are demo numbers. Artwork in `assets/art/` is painted in code (palette-knife style). Company logos in `assets/logos/` come from the open nvstly/icons ticker set and identify each stock. Fonts: Geist, Geist Mono, Faculty Glyphic (SIL OFL).
+| File | What it does |
+|---|---|
+| `index.html` | Landing: the hero painting with depth, the story, the painted hour, the vaults, the funding board, the night-lake footer |
+| `app.html` | The app. Routes: `#vaults`, `#compare`, `#portfolio`, `#activity`, `#nvda` to `#amzn` |
+| `how.html` | The docs |
+| `api/market.js` | Stock token prices from Robinhood's public feed |
+| `api/funding.js` | 30 days of settled hourly funding from Lighter on Robinhood Chain |
+| `assets/js/config.js` | Public settings: vault addresses, network, X links |
+
+**Numbers.** Nothing on the site is invented. Funding comes from `/api/funding`, then straight from Lighter's public API, then a dated snapshot of real numbers (`assets/js/snapshot.js`). The label on each page says which.
+
+**Practice mode.** Practice money, kept in the browser. Every toll is the real hour that settled on Lighter, under the vault's own rules.
+
+**On-chain mode.** Off for every stock until `assets/js/config.js` has its vault address. `node contracts/scripts/site_config.js deploy.json` fills it in after a deployment.
+
+**X links.** `labs_x` and `markets_x` in `assets/js/config.js`. The Markets link hides itself if it is empty.
+
+## The rest
+
+`contracts/`, `keeper/`, `funding-log/`, `tests/` and the gates between here and real money are in [GO_LIVE.md](GO_LIVE.md).
+
+## Preview and test
+
+```bash
+node tests/site/serve.js live 8391
+node tests/site/funding.test.js
+node tests/site/ledger.test.js
+python tests/e2e.py
+```
+
+Artwork is painted in code. Company logos come from the open nvstly/icons ticker set, identify each stock, and belong to their owners. Fonts: Geist, Geist Mono, Faculty Glyphic (SIL OFL). Ataraxa is independent and not affiliated with Robinhood Markets, Inc.
