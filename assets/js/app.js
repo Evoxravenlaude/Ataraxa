@@ -28,7 +28,7 @@
   const chain = () => prefs.mode === 'chain';
   const local = (sec, o) => new Date(sec * 1000).toLocaleString('en-US', o || { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const lg = (s, c = '') => `<span class="lg ${c}"><img src="${logo(s)}" alt=""></span>`;
-  const chip = '<span class="feed"><i></i><b>reading the feeds</b></span>';
+  const chip = '<span class="asof" data-asof></span>'; // says how old the numbers are, only when they are not live
 
   // ---------- practice ledger ----------
   // A position holds `v`, its value at the last settled hour, and `q`, money that moved in or out since. An hour is always
@@ -78,7 +78,7 @@
     const c = CH.W, m = prefs.mode, it = (id, t, x = 'role="menuitem"') => `<button type="button" id="${id}" ${x}>${t}</button>`;
     el.innerHTML = `<div class="hd" role="presentation">${!chain() ? `Practice money, kept in this browser<b>${usd(st.cash)}</b>free, ${usd(inVaults())} in vaults` : c.acc ? `${esc(c.name)}<b>${CH.short(c.acc)}</b>${CH.right() ? (cashUSDG == null ? 'reading balance' : CH.format(cashUSDG) + ' USDG') : 'not on ' + esc(SI.CFG.chain.name)}` : 'On-chain mode uses your own wallet'}</div>`
       + it('mP', 'Practice', `role="menuitemradio" aria-checked="${m === 'practice'}"`) + it('mC', 'On-chain', `role="menuitemradio" aria-checked="${m === 'chain'}"`)
-      + (chain() ? (c.acc ? (CH.right() ? '' : it('mSw', 'Switch network')) + it('mCp', `<span>Copy address</span>${CR.icon2('copy', 'check')}`, 'role="menuitem" data-on="0"') + it('mDc', 'Disconnect') : it('mCn', 'Connect wallet')) : it('mCsv', 'Download history') + it('mRs', 'Start practice over')) + (innerWidth <= 760 ? '<hr>' + it('mCo', 'Compare all six') + it('mAl', 'Set alerts') + it('mFd', '30 days of funding, as a file') : '');
+      + (chain() ? (c.acc ? (CH.right() ? '' : it('mSw', 'Switch network')) + it('mCp', `<span>Copy address</span>${CR.icon2('copy', 'check')}`, 'role="menuitem" data-on="0"') + it('mDc', 'Disconnect') : it('mCn', 'Connect wallet')) : it('mCsv', 'Download history') + it('mRs', 'Start practice over')) + (innerWidth <= 760 || innerHeight <= 500 ? '<hr>' + it('mCo', 'Compare all six') + it('mAl', 'Set alerts') + it('mFd', '30 days of funding, as a file') : '');
     const on = (id, f) => { if ($(id)) $(id).onclick = f; }, shut = () => { amenu.classList.remove('on'); acct.setAttribute('aria-expanded', 'false'); acct.focus(); };
     on('mP', () => { shut(); setMode('practice'); }); on('mC', () => { shut(); setMode('chain'); });
     on('mCn', () => { shut(); connectDialog(); }); on('mSw', () => { shut(); doSwitch(); }); on('mDc', () => { shut(); CH.disconnect(); });
@@ -335,6 +335,7 @@
       const path = s => C[s].map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = T.map(t => `<line x1="44" x2="${w - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t ? 'var(--line)' : 'var(--mute)'}"/><text x="36" y="${Y(t) + 4}" text-anchor="end" fill="var(--mute)" font-size="11.5" font-family="var(--mono)">${t < 0 ? '−' : ''}$${Math.abs(t)}</text>`).join('') + [...SI.SYMS.filter(s => s !== hot), hot].map(s => `<path d="${path(s)}" fill="none" stroke="${s === hot ? 'var(--moon2)' : 'var(--faint)'}" stroke-width="${s === hot ? 2.6 : 1.6}" stroke-linejoin="round"/>`).join('')
         + ends.map(e => `<g data-h="${e.s}" tabindex="0" role="button" aria-label="Pick out ${e.s}" style="cursor:pointer"><rect x="${w - R + 4}" y="${e.y - 12}" width="${R - 4}" height="24" fill="transparent"/><text x="${w - R + 10}" y="${e.y + 4}" fill="${e.s === hot ? 'var(--ink)' : 'var(--mute)'}" font-size="12.5" font-family="var(--mono)">${e.s} ${sgn(e.v, 0)}</text></g>`).join('') + `<text x="44" y="${h - 6}" fill="var(--mute)" font-size="12">${local(SI.end - n * 3600, { month: 'short', day: 'numeric' })}</text><text x="${w - R}" y="${h - 6}" text-anchor="end" fill="var(--mute)" font-size="12">${local(SI.end, { month: 'short', day: 'numeric' })}</text>`;
+      svg.onpointerdown = e => { if (e.target.closest('[data-h]')) return; const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; if (x < 44 || x > w - R) return; const i = Math.round((x - 44) / (w - 44 - R) * n), near = SI.SYMS.map(s => [s, Math.abs(Y(C[s][Math.min(n, Math.max(0, i))]) - y)]).sort((a, b) => a[1] - b[1])[0]; if (near && near[0] !== hot) { hot = near[0]; draw(); } }; // on a phone the whole chart is the target: the nearest line is picked
       svg.querySelectorAll('[data-h]').forEach(g => { g.onclick = () => { hot = g.dataset.h; draw(); }; g.onpointerenter = e => { if (e.pointerType === 'mouse' && hot !== g.dataset.h) { hot = g.dataset.h; draw(); } }; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hot = g.dataset.h; draw(); svg.querySelector(`[data-h="${hot}"]`).focus(); } }; }); };
     sized($('cc'), draw); offs.push(mountBoard($('cb'))); current = { data: draw }; SI.relabel();
   }
