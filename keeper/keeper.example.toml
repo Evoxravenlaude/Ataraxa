@@ -1,0 +1,29 @@
+# Copy to keeper.toml and fill in. Secrets do NOT go here: use the environment (see README).
+interval_seconds = 60
+allow_mainnet = false          # must be true, plus I_UNDERSTAND_REAL_MONEY=yes, before the keeper sends a mainnet tx
+
+[lighter]
+# Testnet first. Mainnet: https://api.rh.lighter.xyz with chain_id 466324.
+base_url = "https://api.rh-testnet.lighter.xyz"
+chain_id = 300
+account_index = 0              # the vault's Lighter account, created by its first push: read it from the vault with lighterAccountIndex()
+api_key_index = 4              # 4-156 or 158-254 on Robinhood Chain
+usdg_asset_index = 3
+
+[chain]
+rpc = "https://YOUR-ROBINHOOD-CHAIN-RPC"
+
+[vault]
+stock = "NVDA"
+address = "0xYourVaultAddress"
+
+[params]                       # defaults shown; see ataraxa_keeper/strategy.py
+hedge = 0.80
+funding_floor_apr = 2.0
+resume_apr = 3.0               # Lighter's quiet-market rate is about 3.5% a year, so 4.0 would almost never re-enter
+margin_alarm = 0.60
+delta_band = 0.015
+drift_band = 0.05
+max_order_usd = 25000
+nav_move_bps = 300
+slippage = 0.003
