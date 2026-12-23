@@ -72,11 +72,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:95;opa
  .hdr:not(.appbar) .nav .brand{margin-right:auto}
 }
 
-/* live feed chip */
-.feed{display:inline-flex;align-items:center;gap:7px;font:12.5px var(--mono);color:var(--mute)}
-.feed i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
-.feed.live i{background:var(--up);box-shadow:0 0 0 4px rgba(169,189,120,.16)}
-.feed b{font-weight:400}
+/* how old the numbers are: shown only when they are not live */
+.asof{font:12.5px var(--mono);color:var(--sand)}.asof:empty{display:none}
 
 /* logos */
 .lg{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#1f1916;border:1px solid var(--line);flex:none}
@@ -156,6 +153,7 @@ body{transition:opacity .22s}body.leaving{opacity:0}
 .foot .brand img{width:30px;height:30px;border-radius:6px}.foot .brand b{font:400 30px/1 var(--brand)}
 .foot p{font-size:13px;color:#b9ad9d;max-width:82ch;margin-top:12px}
 .foot-s{display:grid;justify-items:end;gap:4px}
+.xl{display:grid;place-items:center;width:46px;height:46px;border-radius:var(--r);background:rgba(242,233,214,.08);border:1px solid var(--line2);color:var(--ink);transition:background .25s,color .25s,transform .4s var(--spring)}.xl svg{width:19px;height:19px;fill:currentColor}.xl:hover,.xl:focus-visible{background:var(--moon);border-color:var(--moon);color:#170d08;transform:translateY(-2px)}
 .foot.sm{margin-top:80px;background:linear-gradient(180deg,var(--bg),rgba(13,11,10,.5) 40%,rgba(8,10,16,.55)),url(../art/foot.jpg) 50% 62%/cover}
 .foot.sm .foot-in{padding-top:70px}.foot.sm .foot-m{margin-block:0 40px}
 @media(max-width:760px){
@@ -193,6 +191,6 @@ body.ready .w>span{transform:none}
 body.ready .after{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.w>span,.after{transform:none;opacity:1}}
 
-@media(forced-colors:active){[aria-pressed=true],[aria-current],[aria-checked=true]{outline:2px solid Highlight}input[type=range]{appearance:auto;-webkit-appearance:auto}.sk,.feed i,.bar i,.tess{forced-color-adjust:none}}
+@media(forced-colors:active){[aria-pressed=true],[aria-current],[aria-checked=true]{outline:2px solid Highlight}input[type=range]{appearance:auto;-webkit-appearance:auto}.sk,.bar i,.tess{forced-color-adjust:none}}
 @media(max-height:480px){.hdr{position:absolute}}
 .njs{font:500 14px var(--sans)}

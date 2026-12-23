@@ -121,7 +121,7 @@ svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 .toast i{width:9px;height:9px;flex:none;border-radius:2px;background:var(--moon);transform:rotate(12deg)}.toast.ok i{background:var(--up)}.toast.no i{background:var(--down)}
 .toast a{color:var(--moon2)}
 .mn hr{height:1px;margin:6px 0;border:0;background:var(--line)}
-@media(max-width:760px){.goo{display:none}}
+@media(max-width:760px),(max-height:500px){.goo{display:none}}
 .toast.keep{align-items:flex-start}.toast .xb{margin:-6px -8px -6px auto;width:36px;height:36px;flex:none;border:0;border-radius:6px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.toast .xb:hover{color:var(--ink);background:var(--glass)}.toast .xb svg{width:15px;height:15px}
 .toast.bye{animation:tout .17s cubic-bezier(.5,0,1,1) forwards}
 @keyframes tin{from{opacity:0;transform:translateY(26px) scale(.92);filter:blur(10px)}}
@@ -154,4 +154,4 @@ svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 @media (prefers-reduced-motion:reduce){.okc path{stroke-dashoffset:0}[data-lines] .l{opacity:1;transform:none;filter:none}.fan:not(.open) .fc{transform:none!important}}
 
 /* a plate for numbers that sit on a painting */
-.plate{background:rgba(14,11,10,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.plate{position:relative;background:rgba(14,11,10,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}

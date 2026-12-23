@@ -56,7 +56,7 @@
 #chnav i b{display:block;height:100%;width:0;background:var(--moon)}
 @media(max-width:900px){
  .stage-w{height:46vh;height:46svh;z-index:3;box-shadow:0 18px 30px #0b0908}.stage-w::after{background:linear-gradient(0deg,#0b0908,transparent 14%)}
- .chaps{margin-top:0}.chap{align-items:flex-start;min-height:92vh;min-height:92svh;padding:14px 10px 60vh}.chap:last-child{padding-bottom:40px}
+ .chaps{margin-top:0}.chap{align-items:flex-start;min-height:70vh;min-height:70svh;padding:14px 10px 38vh}.chap:last-child{padding-bottom:40px}
  #chnav{display:none}
  .panel{width:100%;padding:16px}
  .panel h2{font-size:26px}.panel p{font-size:14px}
@@ -205,7 +205,7 @@ body:has(.app)::before{content:'';position:absolute;z-index:-1;left:0;right:0;to
 .chart svg{touch-action:pan-y}
 #simC{height:150px}#cc{height:300px}
 .act2{position:absolute;z-index:3;right:14px;top:14px;display:flex;gap:6px}
-.banner .px.plate{padding:14px 18px;border-radius:12px;border:1px solid rgba(242,233,214,.16)}.banner .px.plate>*{position:relative;z-index:2}
+.banner .px.plate{padding:12px 16px;border-radius:12px;border:1px solid rgba(242,233,214,.14)}.banner .px .asof{display:block}
 .who2{display:flex;align-items:center;gap:12px;text-decoration:none}.who2 b{font-weight:500;display:block}.who2 small{font-size:13px;color:var(--mute)}
 .w3{display:flex;align-items:center;gap:10px}.lg.s{width:30px;height:30px;border-radius:6px}
 .row.ev{grid-template-columns:90px minmax(0,1fr) auto}.row.ev .mono{font-size:13px}.row.ev small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
@@ -354,3 +354,23 @@ details p{color:var(--mute);padding:0 0 20px;max-width:70ch}
 .quad .card:nth-child(4)::before{background-image:url(../art/wide_aapl.jpg)}
 .gauge{height:20px;border-radius:0;background:none;border-bottom:1px solid var(--line2)}.gauge i{border-radius:0}
 @media(max-width:820px){.pos .row>.who2{align-self:center}.pos .row>.pill{justify-content:center}}
+.board .th button{min-width:44px}.seg button{min-width:42px}
+.panel{container-type:inline-size}@container (max-width:380px){.field em{display:none}}
+.docs nav a{min-height:42px;display:flex;align-items:center}
+
+/* a phone on its side: short and wide */
+@media (max-height:500px) and (min-aspect-ratio:4/3){
+ .hero-c{bottom:12px;gap:14px;flex-direction:row;align-items:flex-end}
+ .hero-c h1{font-size:clamp(24px,8vh,34px)}.hero-c .mc.b h2,.mc.b h2{font-size:clamp(24px,7.5vh,32px)}
+ .hero-c p{font-size:13px;margin-top:8px;max-width:58ch}.hero-c .st8{margin-top:6px!important}
+ .hero-c .tiles .tile{min-height:0;padding:11px 13px;gap:8px}.hero-c .tiles .tile small{display:none}
+ .hero-live,.hint{display:none}
+ /* the story: words in the left half, the scene stays put in the right half */
+ .stage-w{height:100vh;height:100svh;width:50%;margin-left:50%;box-shadow:none;z-index:1}
+ .stage-w::after{background:linear-gradient(90deg,#0b0908,transparent 18%)}
+ .chaps{margin-top:-100vh;margin-top:-100svh;width:50%}
+ .chap,.chap:last-child{min-height:100vh;min-height:100svh;align-items:center;padding:64px 10px 26px}
+ .panel{width:100%;padding:14px}.panel h2{font-size:22px;margin-bottom:8px}.panel p{font-size:13.5px}.cd{font-size:40px}
+ #chnav{display:none!important}
+}
+@media (max-height:500px) and (min-aspect-ratio:4/3) and (max-width:760px){.hero-c{flex-direction:column;align-items:stretch;gap:10px}.hero-c .tiles{max-width:440px}}
