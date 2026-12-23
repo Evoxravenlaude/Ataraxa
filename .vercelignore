@@ -1,0 +1,9 @@
+# Only the site is served. Everything else in the repo stays off the web.
+contracts
+keeper
+funding-log
+tests
+tools
+GO_LIVE.md
+README.md
+**/node_modules
