@@ -2,74 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How Ataraxa works</title>
-<meta name="claude:search" content="The Ataraxa docs: how a funding-rate vault for stock tokens works. Opens on a painted moon drawn in dithered dots that bursts into streaks as you scroll, then a sidebar of sections: a diagram where a coin follows one dollar through deposit, buy, short, toll, rebalance and withdraw; a worked $10,000 example as bars; the three guardrails; risks; and questions. Similar to product documentation.">
-<meta name="description" content="Ataraxa: funding-rate vaults for stock tokens. Hold the token, short its perp, keep the hourly funding.">
+<meta name="description" content="How a funding-rate vault for stock tokens works: the two legs, the hourly toll, the last 30 days of real numbers, who can do what, and the risks.">
+<meta name="claude:search" content="The Ataraxa docs: how a funding-rate vault for stock tokens works. A painted moon that comes apart into tiles, a diagram that follows one dollar through deposit, buy, short, toll, rebalance and withdraw, a worked example on real funding, a table of the last 30 days for six stocks, the rules that make the vault step aside, who controls what in the contract, risks and questions.">
+<link rel="canonical" href="https://ataraxa.xyz/how.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ataraxa"><meta property="og:title" content="How Ataraxa works"><meta property="og:description" content="How a funding-rate vault for stock tokens works: the two legs, the hourly toll, the last 30 days of real numbers, who can do what, and the risks."><meta property="og:url" content="https://ataraxa.xyz/how.html"><meta property="og:image" content="https://ataraxa.xyz/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A man naps in a hammock between two saguaros under a huge orange moon"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0b0a">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/craft.css">
+<script src="assets/js/early.js"></script>
+<noscript><style>.after,[data-r],.w>span,.fan .fc{opacity:1!important;transform:none!important}.hour-st{background:#e6d6b8}.njs{display:block!important}.hdr{position:absolute;top:auto;margin-top:14px}</style></noscript>
 </head>
 <body data-intro="assets/art/mesaw.jpg">
-<header class="hdr"><nav class="nav" aria-label="Main"><a class="brand" href="index.html" aria-label="Ataraxa, home"><img src="assets/logo.svg" alt=""><b>Ataraxa</b></a><a class="go" href="app.html">Launch app</a><a href="index.html#story">Story</a><a href="index.html#vaults">Vaults</a><a href="how.html" aria-current="page">How it works</a></nav></header>
-<main>
-<section class="dith">
+<a class="skip" href="#main">Skip to content</a>
+<noscript><p class="njs" style="display:none;position:relative;z-index:70;margin:0;padding:12px 16px;background:#ec7a40;color:#170d08;text-align:center">Live numbers and the app need JavaScript. The words work without it.</p></noscript><header class="hdr"><nav class="nav" aria-label="Main"><a class="brand" href="index.html" aria-label="Ataraxa, home"><img src="assets/logo.svg" alt="" width="26" height="26"><b>Ataraxa</b></a><a class="lk" href="index.html#story">Story</a><a class="lk" href="index.html#vaults">Vaults</a><a class="lk" href="how.html" aria-current="page">How it works</a><a class="go" href="app.html">Open app</a><button class="mb" id="navB" type="button">Menu</button></nav><div class="mn" id="navM" role="menu"></div></header>
+<main id="main">
+<section class="dith" aria-label="The trade, in short">
   <div class="st">
     <canvas data-src="assets/art/moon.jpg" aria-hidden="true"></canvas>
-    <div class="cp one"><h1 data-split>The trade, slowly.</h1><p class="after">Two positions that cancel each other out, and one payment that doesn’t. Scroll to take the price away.</p></div>
-    <div class="cp two"><h2>What’s left is the rate.</h2><p>With price gone, funding is the whole return. It moves every hour and sometimes turns against you.</p></div>
+    <div class="cp one"><h1 data-split>The trade, slowly.</h1><p class="after">Two positions that cancel each other out, and one payment that doesn’t. Scroll, and the price goes.</p></div>
+    <div class="cp two"><h2>What’s left is the rate.</h2><p>With price gone, funding is the whole return. It moves every hour. Orange, longs paid. Blue, shorts did.</p></div>
   </div>
 </section>
 <div class="wrap sec">
   <div class="docs">
-    <nav aria-label="On this page"><a href="#follow">Follow one dollar</a><a href="#math">The math</a><a href="#guard">Guardrails</a><a href="#risks">Risks</a><a href="#faq">Questions</a><a class="pill moon" href="app.html" style="margin-top:10px;justify-content:center">Launch app</a></nav>
+    <nav aria-label="On this page"><a href="#follow">Follow one dollar</a><a href="#math">The math</a><a href="#numbers">The last 30 days</a><a href="#guard">When it stops</a><a href="#trust">Who can do what</a><a href="#practice">Practice mode</a><a href="#risks">Risks</a><a href="#faq">Questions</a><a class="pill moon" href="app.html" style="margin-top:10px;justify-content:center">Open app</a></nav>
     <div>
       <section id="follow" style="padding-top:0"><h2>Follow one dollar.</h2><p>Six moves, from deposit to withdrawal. Tap a step, or play them in order.</p>
         <div class="flow"><svg id="flow" viewBox="0 0 760 320" role="img" aria-label="Diagram: you, the vault, Spot and Perps, with a coin following each step">
 <path class="fp" id="fp0" d="M156 150H314"/><path class="fp" id="fp1" d="M446 146C520 146 530 70 594 70"/><path class="fp" id="fp2" d="M446 166C520 166 530 250 594 250"/>
 <path class="fp" id="fp3" d="M594 264C520 264 500 186 446 186"/><path class="fp" id="fp4" d="M660 104V216"/><path class="fp" id="fp5" d="M314 172H156"/>
-<g class="fn" data-s="0,5"><rect x="26" y="126" width="130" height="64" rx="10"/><text x="91" y="156" text-anchor="middle">You</text><text class="s" x="91" y="176" text-anchor="middle">USDC</text></g>
+<g class="fn" data-s="0,5"><rect x="26" y="126" width="130" height="64" rx="10"/><text x="91" y="156" text-anchor="middle">You</text><text class="s" x="91" y="176" text-anchor="middle">USDG</text></g>
 <g class="fn" data-s="0,1,2,3,4,5"><rect x="314" y="126" width="132" height="64" rx="10"/><text x="380" y="156" text-anchor="middle">Ataraxa</text><text class="s" x="380" y="176" text-anchor="middle">the vault</text></g>
 <g class="fn" data-s="1,4"><rect x="594" y="38" width="132" height="64" rx="10"/><text x="660" y="68" text-anchor="middle">Spot</text><text class="s" x="660" y="88" text-anchor="middle">stock token</text></g>
 <g class="fn" data-s="2,3,4"><rect x="594" y="218" width="132" height="64" rx="10"/><text x="660" y="248" text-anchor="middle">Perps</text><text class="s" x="660" y="268" text-anchor="middle">short + margin</text></g>
 <circle id="fcoin" r="7" fill="#f3c27a" stroke="#b8532a" stroke-width="1.5"/></svg><div><p id="flowCap" aria-live="polite"></p><div class="tiles" style="margin-top:14px"><button class="pill" id="flowPrev" type="button">Back</button><button class="pill moon" id="flowPlay" type="button" aria-pressed="false">Play all six</button><button class="pill" id="flowNext" type="button">Next</button></div></div></div>
         <div class="steps">
-          <div><h3>You deposit USDC</h3><p>Into one vault per stock. You get shares back, and the vault handles the rest.</p></div>
-          <div><h3>It buys the token</h3><p>Most of the deposit buys the stock token on Robinhood Chain and holds it.</p></div>
-          <div><h3>It shorts the perp</h3><p>The rest posts margin for a short of the same size on a perp venue that lists the stock. If the stock rises, the token gains what the short loses, and the reverse.</p></div>
-          <div><h3>It collects funding</h3><p>Perps stay close to spot by making one side pay the other every hour. When longs pay shorts, the vault earns it. That rate, minus costs, becomes your yield.</p></div>
-          <div><h3>It rebalances</h3><p>Price moves pull the two legs apart. The vault moves gains from one side to the other so the token and the short stay equal and the margin stays safe.</p></div>
-          <div><h3>You withdraw</h3><p>Shares redeem for USDC at the vault’s value: both legs plus the funding collected.</p></div>
+          <div><h3>You deposit USDG</h3><p>A digital dollar on Robinhood Chain. One vault per stock. You get shares back, and the vault handles the rest.</p></div>
+          <div><h3>It buys the token</h3><p>Most of the deposit buys the stock token and holds it in the vault’s own account on Lighter, an exchange on Robinhood Chain.</p></div>
+          <div><h3>It shorts the perp</h3><p>The rest is margin for a short of the same size on the same exchange. If the stock rises, the token gains about what the short loses, and the reverse.</p></div>
+          <div><h3>It collects funding</h3><p>Perps stay close to spot by making one side pay the other every hour. When longs pay shorts, the vault earns it. When shorts pay longs, the vault pays.</p></div>
+          <div><h3>It rebalances</h3><p>Price moves pull the two legs apart. The vault moves gains from one side to the other so they stay equal and the margin stays safe.</p></div>
+          <div><h3>You withdraw</h3><p>A day after a deposit you can ask. Your shares join a queue, the vault closes your part of both legs, brings the USDG home and pays you at that moment’s price. Not instant: it depends on how fast the exchange releases the money.</p></div>
         </div>
       </section>
-      <section id="math"><h2>$10,000 in the NVDA vault.</h2><p>A demo rate, worked through with real arithmetic.</p><div class="ex" id="ex"></div><p class="demo" id="exn" style="margin-top:16px"></p></section>
-      <section id="guard"><h2>When the vault stops.</h2><p>Three checks run before every rebalance. Halts and multipliers come from the stock token feed.</p>
-        <div class="guard"><div class="card"><h3>Trading halts</h3><p>If the stock or its token stops trading, the vault stops adding or trimming until both sides reopen.</p></div><div class="card"><h3>Corporate actions</h3><p>Splits and dividends change what one token is worth. The vault reads the token’s multiplier and resizes the short.</p></div><div class="card"><h3>Funding floor</h3><p>If the 7-day rate drops under 2% a year, the vault unwinds to USDC instead of paying to stay in.</p></div></div></section>
-      <section id="risks"><h2>Risks.</h2><p>Negative funding, the two legs drifting apart in fast markets, a short squeezed faster than the vault can top up its margin, and bugs in any contract involved can all cost money. None of this is advice.</p></section>
+      <section id="math"><h2>$10,000 on NVDA.</h2><p>One year, if funding stayed at its rate for the last 30 days. It won’t. This shows the arithmetic, not a forecast.</p><div class="ex" id="ex"></div><p class="mute" id="exn" style="margin-top:16px;font-size:14px"></p></section>
+      <section id="numbers"><h2>The last 30 days.</h2><p><span data-fundsrc></span></p><div class="tbl" tabindex="0" role="region" aria-label="Thirty days of funding, by stock"><table id="numT"></table></div><p id="numN"></p></section>
+      <div class="pause" role="img" aria-label="A rider in front of a painted mesa" style="background-image:url(assets/art/mesaw.jpg)"></div><section id="guard"><h2>When the vault stops.</h2><p>Three checks run before every rebalance.</p>
+        <div class="guard"><div class="card"><h3>Trading halts</h3><p>If the stock token, or either market on the exchange, stops trading, the vault stops adding or trimming until both sides are open.</p></div><div class="card"><h3>Corporate actions</h3><p>Splits and dividends change what one token is worth. The vault reads the token’s multiplier and resizes the short.</p></div><div class="card"><h3>Funding floor</h3><p>If the 7-day rate drops under 2% a year, the vault unwinds to USDG. It goes back in when the 7-day rate is over 3%.</p></div></div></section>
+      <section id="trust"><h2>Who can do what.</h2><p><span data-open="The contract is tested and has not had an outside audit. This is what each role can do.">The contract is written and tested. It has not had an outside audit, and no vault is open. This is what each role could do.</span></p>
+        <div class="who4"><div><h3>You</h3><p>Deposit, ask for a withdrawal from one day later, cancel it while it waits. If a request has waited three days, you or anyone else can pay it from USDG sitting in the vault, as long as the value report is current and withdrawals are not paused. If you are taken off the allowlist, you can still withdraw to your own wallet.</p></div>
+        <div><h3>The keeper, a program</h3><p>Moves USDG between the vault and the vault’s own exchange account, trades there, reports the vault’s value and pays the queue. One report can move the value by 3%, and a day of reports by 10%. A report past that freezes the vault until a guardian has checked it. The contract gives it no way to send USDG anywhere else. What its exchange key can do still has to be tested. Bad trades would cost money.</p></div>
+        <div><h3>The guardian</h3><p>Can pause deposits and withdrawals, set the value after checking it by hand, and call money home from the exchange. A pause on withdrawals has no deadline.</p></div>
+        <div><h3>The team’s multisig</h3><p>Can unpause, set the cap and the allowlist, raise the 3% limit to 5%, and choose the keeper and guardian, so it can be the guardian too. If stock tokens are called home from the exchange, it can send them to any address to sell them, and that is about 80% of a vault. There is no function that sends USDG to the team or points the vault at a different exchange.</p></div></div>
+        <p>That leaves a lot of trust. Whoever controls the value reports controls the share price, and whoever controls the multisig can reach the stock tokens. A dishonest team could take most of a vault. Depositors would be trusting the exchange, the reports, and the people behind the multisig.</p></section>
+      <section id="practice"><h2>Practice mode.</h2><p>The app starts you with $25,000 that isn’t real. The funding is real. The positions and the costs are not. At the top of each hour, the funding that settled on Lighter is paid to your practice positions, or taken from them, under the rules above. Close the tab and come back within 30 days and the hours you missed are added from the record.</p><p>Two things are simpler than life. The legs cancel exactly, and costs are a flat estimate of 1.1% a year.</p></section>
+      <div class="pause" role="img" aria-label="A painted city under storm clouds" style="background-image:url(assets/art/wide_meta.jpg)"></div><section id="risks"><h2>Risks.</h2><p>Funding can turn negative and stay there. The two legs can drift apart in fast markets. A sharp rally can drain the short’s margin faster than the vault can top it up, and the exchange would close the short at a loss. The exchange, the stock token’s issuer, USDG and the vault’s own contract can each fail. A withdrawal can take time, and it can be paused. You can lose money, including all of it. None of this is advice.</p></section>
       <section id="faq" style="border:0"><h2>Questions.</h2>
-        <details><summary>Where does the yield come from?</summary><p>From traders who are long the perp. When more of the market wants to be long than short, longs pay shorts a funding fee to keep the perp near the token’s price. The vault always sits on the short side of that payment.</p></details>
-        <details><summary>What if funding turns negative?</summary><p>The vault pays instead of earning. Short dips are normal and the 7-day average absorbs them. If the 7-day rate falls under the floor, the vault unwinds to USDC and waits.</p></details>
-        <details><summary>Why stock tokens?</summary><p>They settle onchain, so the vault can hold, value and rebalance them without a broker in the loop, at any hour the token trades.</p></details>
-        <details><summary>Is any of this live?</summary><p>The token prices are. They come from the public stock token feed and refresh every 15 seconds on the hosted site. The vaults, deposits, funding history, APRs and the demo wallet are demo numbers, and nothing you do in the app moves real money.</p></details>
-        <details><summary>What does it cost?</summary><p>Spreads on the way in and out, perp trading fees and rebalancing. The demo puts that at about 1.1% a year, shown as the “after costs” figure. Vault fees aren’t set yet.</p></details>
+        <details><summary>Where does the yield come from?</summary><p>From traders who are long the perp. When more of the market wants to be long than short, longs pay shorts a funding fee that keeps the perp near the token’s price. The vault sits on the short side of that payment.</p></details>
+        <details><summary>Why is it so often about 3.5% a year?</summary><p>Lighter’s funding has a quiet setting of 0.0004% an hour, which is about 3.5% a year. When a perp trades close to its index, that is what longs pay. Anything above it is the crowd leaning long. On a deposit, after costs, the quiet rate leaves about 1.7%.</p></details>
+        <details><summary>What if funding turns negative?</summary><p>The vault pays instead of earning. Short dips are normal. If the 7-day rate falls under 2%, the vault unwinds to USDG and waits.</p></details>
+        <details><summary>Why stock tokens?</summary><p>They settle onchain, so the vault can hold, value and rebalance them at any hour the token trades. The exchange also counts them as margin, at half their value.</p></details>
+        <details><summary>Is any of this live?</summary><p><span data-open="The prices, the funding and the vaults shown as open are. Everything else in the app is practice money.">The prices and the funding are. The vaults are not open, so the app runs on practice money.</span> If a live feed can’t be reached, the pages say so and show a dated snapshot of real numbers.</p></details>
+        <details><summary>What does it cost?</summary><p>Spreads on the way in and out, and rebalancing. The stock perps on Lighter charge no trading fee today. We estimate 1.1% a year in total, and take it off every “after costs” figure. Vault fees aren’t set yet.</p></details>
+        <details><summary>Who can use it?</summary><p>Anyone can practice. Stock tokens are not available to everyone everywhere, and early vaults will be invite only.</p></details>
       </section>
     </div>
   </div>
 </div>
 </main>
 <footer class="foot">
-  <div>
-    <a class="brand" href="index.html" aria-label="Ataraxa, home"><img src="assets/logo.svg" alt=""><b>Ataraxa</b></a>
-    <p>Ataraxa is independent and not affiliated with Robinhood Markets, Inc. Token prices come from the public stock token feed. Funding, APRs, deposits and the demo wallet are demo numbers: no vault is open and nothing here is an offer or advice. Company logos identify each stock and belong to their owners.</p>
+  <div class="foot-sc" aria-hidden="true"></div>
+  <div class="foot-in">
+    <div class="foot-top"><h2 data-lines>Enough reading.<br>Lie down.</h2><a class="tile moon" href="app.html">Launch app<small>practice on real funding</small></a></div>
+    <div class="foot-m"><nav class="foot-c l" aria-label="Product"><b>Product</b><a href="app.html">Open the app</a><a href="index.html#vaults">Six vaults</a><a href="index.html#live">Live funding</a><a href="app.html#portfolio">Portfolio</a><a href="app.html#activity">Activity</a></nav>
+    <nav class="foot-c r" aria-label="Learn"><b>Learn</b><a href="index.html#story">The story</a><a href="how.html">How it works</a><a href="how.html#numbers">The last 30 days</a><a href="how.html#trust">Who can do what</a><a href="how.html#risks">Risks</a></nav></div>
+    <div class="foot-b"><div><a class="brand" href="index.html" aria-label="Ataraxa, home"><img src="assets/logo.svg" alt="" width="26" height="26"><b>Ataraxa</b></a><p>Ataraxa is independent and not affiliated with Robinhood Markets, Inc. <span data-pxsrc>Token prices come from the public stock token feed.</span> <span data-fundsrc>Funding comes from Lighter on Robinhood Chain.</span> <span data-vaultstate>No vault is open yet: the app is practice money on real funding.</span> Past funding does not promise future funding, and nothing here is an offer or advice. Company logos identify each stock and belong to their owners.</p></div><div class="foot-s"><span class="feed"><i></i><b>reading the feeds</b></span><a class="arr" data-labs-x href="https://x.com/Ataraxa_Labs" target="_blank" rel="noopener">A product of Ataraxa Labs</a><a class="arr" data-markets-x href="#" target="_blank" rel="noopener" hidden>Ataraxa Markets on X</a></div></div>
   </div>
-  <nav aria-label="Footer"><a class="pill" href="app.html">Launch app</a><a class="pill" href="how.html">How it works</a><a class="pill" href="index.html#story">Story</a></nav>
 </footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/snapshot.js"></script>
 <script src="assets/js/common.js"></script>
+<script src="assets/js/craft.js"></script>
 <script src="assets/js/intro.js"></script>
-<script src="assets/js/dither.js"></script>
+<script src="assets/js/tiles.js"></script>
 <script src="assets/js/how.js"></script>
 <script src="assets/js/fx.js"></script>
+<script src="assets/js/foot.js"></script>
 </body>
 </html>
