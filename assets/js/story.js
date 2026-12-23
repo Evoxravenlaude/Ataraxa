@@ -10,11 +10,12 @@
     orb: [400, 300], orbT: [400, 300], sky: 0, skyT: 0, drop: 0, sit: 0, sitT: 0, usdc: 0, usdcT: 0, ham: 1, hamT: 1,
   };
   const figs = [...svg.querySelectorAll('.fig')], coins = [...svg.querySelectorAll('.coin')];
+  coins.forEach(c => c.setAttribute('opacity', 0));
   const ph = coins.map((_, i) => i / coins.length);
   const px = () => (SI.pxNow && SI.pxNow.NVDA) || null;
 
-  // toll from how hard the crowd leans: 0 at 50/50, about 60% a year at 90% long
-  const toll = c => { const x = (c - 50) / 40; return Math.sign(x) * x * x * 60 + x * 6; };
+  // an invented toll, labelled as such in the chapter: the quiet 3.5% a year at 50/50, about 70% at 90% long
+  const toll = c => { const x = (c - 50) / 40; return 3.5 + Math.sign(x) * x * x * 60 + x * 6; };
 
   // ---- chapter one: visiting the towns
   const VIEWS = {};
@@ -26,7 +27,8 @@
       let Wv = 840 / 0.64, Hv = Wv / a; if (Hv < 600) { Hv = 600; Wv = Hv * a; }
       all[0] = 830 - Wv; all[2] = Wv; all[3] = Hv; all[1] = 600 + (Hv - 600) * 0.26 - Hv;
     }
-    VIEWS.all = all; VIEWS.spot = box(118, 372, 380, 285); VIEWS.perps = box(682, 372, 380, 285);
+    all[0] = Math.max(-398, Math.min(all[0], 1198 - all[2])); // never past the edge of the painting
+    VIEWS.all = all; VIEWS.spot = box(118, 348, 400, 340); VIEWS.perps = box(668, 348, 400, 340); if (r.width > 900) for (const v of [VIEWS.spot, VIEWS.perps]) v[0] = Math.max(-398, v[0] - v[2] * .16); // keep the town clear of the panel
     if (wasAll || !S.viewT.length || S.ch !== 1) { S.viewT = VIEWS.all; }
   }
   S.viewT = []; fit(); S.view = VIEWS.all.slice();
@@ -34,9 +36,9 @@
   function visit(w) {
     S.viewT = VIEWS[w];
     document.querySelectorAll('[data-visit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.visit === w));
-    const p = px(), mark = p ? p.mid * (1 + toll(S.crowd) / 100 / 365 * 3) : null;
-    $('visitOut').textContent = w === 'spot' ? `Spot: people hold the NVDA stock token. Price ${p ? SI.usd(p.mid) : '–'}, live from the token feed.`
-      : w === 'perps' ? `Perps: people bet on NVDA with borrowed money and own nothing. Mark ${mark ? SI.usd(mark) : '–'}, a demo number a few cents above Spot.`
+    const p = px(), mark = SI.stats('NVDA').mark, when = SI.live ? 'right now' : 'at ' + SI.utc(SI.end);
+    $('visitOut').textContent = w === 'spot' ? `Spot: people hold the NVDA stock token. Price ${p ? SI.usd(p.mid) : '–'}.`
+      : w === 'perps' ? `Perps: people bet on NVDA with borrowed money and own nothing. Mark price ${SI.usd(mark)}${p ? `, ${SI.usd(Math.abs(mark - p.mid))} ${mark < p.mid ? 'under' : 'over'} Spot ${when}` : ''}.`
       : 'Tap a town on the map, or use the buttons.';
   }
   document.querySelectorAll('[data-visit]').forEach(b => b.addEventListener('click', () => visit(b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.visit)));
@@ -51,7 +53,7 @@
     $('tollH').textContent = (Math.abs(y) / 8760).toFixed(4) + '%';
     $('tollW').textContent = y > 0.05 ? 'longs pay shorts' : y < -0.05 ? 'shorts pay longs' : 'nobody pays';
     const nl = Math.round(figs.length * S.crowd / 100);
-    figs.forEach((f, i) => f.setAttribute('fill', i >= figs.length - nl ? '#a9bd78' : '#7fa6d6'));
+    figs.forEach((f, i) => f.style.setProperty('--w', i >= figs.length - nl ? '#f3b35f' : '#8fb4e0'));
     S.coinDir = y >= 0 ? 1 : -1; S.coinSpeed = Math.min(1.4, Math.abs(y) / 30 + 0.08);
   }
   $('crowd').addEventListener('input', crowd);
@@ -66,8 +68,8 @@
     $('legV').textContent = SI.usd(tok + mg, 0);
     const health = Math.max(0, Math.min(1, mg / (S.spot * (1 + S.move) * 0.25)));
     $('mh').style.width = (health * 100).toFixed(0) + '%';
-    $('mh').style.background = health < .35 ? 'var(--down)' : health < .6 ? 'var(--moon)' : 'var(--up)';
-    $('mhV').textContent = health < .35 ? 'Perps end almost out of rope' : health < .6 ? 'Perps end getting short' : 'Perps end has slack';
+    $('mh').style.setProperty('--c', health < .35 ? 'var(--down)' : health < .6 ? 'var(--moon)' : 'var(--up)');
+    $('mhV').textContent = mg <= 0 ? 'Margin gone. On these numbers the exchange would have closed the short at a loss.' : health < .35 ? 'Almost out of margin.' : health < .6 ? 'Margin is getting thin.' : 'Plenty of margin left.';
     $('rebal').hidden = health >= .6;
     const d = Math.max(-1, Math.min(1, S.move / .4)) * 52;
     S.ylT = 352 - d; S.yrT = 352 + d;
@@ -83,7 +85,7 @@
 
   // ---- chapter four: the nap
   function tick() {
-    const ms = 3600e3 - (Date.now() % 3600e3), m = Math.floor(ms / 60e3), s = Math.floor(ms / 1e3) % 60;
+    const ms = 3600e3 - (SI.now() % 3600e3), m = Math.floor(ms / 60e3), s = Math.floor(ms / 1e3) % 60;
     $('cd').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
   setInterval(tick, 1000); tick();
@@ -91,13 +93,14 @@
   strip.innerHTML = Array.from({ length: 168 }, () => '<i></i>').join('');
   $('ff').addEventListener('click', () => {
     if (S.ff) return;
-    const dep = Math.max(0, parseFloat(($('dep').value || '').replace(/,/g, '')) || 0);
-    const f = SI.funding('NVDA'), bars = [...strip.children]; let i = 0, sum = 0;
+    const dep = SI.num($('dep').value); if (!(dep > 0)) { $('ffT').textContent = 'Write an amount like 1,000.'; CR.shake($('dep').parentElement); return; }
+    const day = document.querySelector('[data-day]'); if (day && day.dataset.href) { day.setAttribute('href', day.dataset.href); delete day.dataset.href; } // the daytime sky is only needed here
+    const f = SI.funding('NVDA'), bars = [...strip.children], peak = Math.max(...f.map(Math.abs)); let i = 0, sum = 0;
     bars.forEach(b => { b.style.height = ''; b.className = ''; });
     $('ff').disabled = true; $('ff').textContent = 'Sleeping…';
     const step = () => {
-      const v = f[i] * dep; sum += v;
-      bars[i].style.height = Math.min(100, 14 + Math.abs(f[i]) * 8760 * 2) + '%'; bars[i].className = f[i] < 0 ? 'neg' : 'pos';
+      const v = f[i] * dep * SI.HEDGE; sum += v; // funding lands on the hedged 80%
+      bars[i].style.height = Math.min(100, 10 + Math.sqrt(Math.abs(f[i]) / peak) * 90) + '%'; bars[i].className = f[i] < 0 ? 'neg' : 'pos';
       $('ffE').textContent = (sum >= 0 ? '+' : '−') + SI.usd(Math.abs(sum));
       $('ffT').textContent = `Day ${Math.floor(i / 24) + 1}, ${String(i % 24).padStart(2, '0')}:00`;
       const a = ((i % 24) / 24) * Math.PI * 2 - Math.PI / 2;   // noon at the top of the arc
@@ -107,7 +110,7 @@
       i++;
       if (i < f.length) S.ff = setTimeout(step, R ? 0 : 42);
       else { S.ff = null; $('ff').disabled = false; $('ff').textContent = 'Sleep through it again'; S.orbT = [400, 300]; S.skyT = 0;
-        $('ffT').textContent = `${f.filter(x => x > 0).length} of 168 tolls paid in, demo rates`; }
+        $('ffT').textContent = `${f.filter(x => x > 0).length} of 168 tolls paid in, ${SI.stats('NVDA').fresh ? 'real funding from Lighter' : 'real funding, to ' + SI.utc(SI.stats('NVDA').end)}. Before about ${SI.usd(dep * SI.COST / 100 * 7 / 365)} in costs.`; }
     };
     step();
   });
@@ -165,16 +168,16 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setCh(chaps.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
   chaps.forEach(c => io.observe(c));
   const story = $('story'), nav = $('chnav');
-  const sio = new IntersectionObserver(es => nav.classList.toggle('on', es[0].isIntersecting), { rootMargin: '-30% 0px -30% 0px' }); sio.observe(story);
+  const sio = new IntersectionObserver(es => nav.classList.toggle('on', es[0].isIntersecting), { rootMargin: '-55% 0px -45% 0px' }); sio.observe(story);
   const prog = () => { const r = story.getBoundingClientRect(); $('chprog').style.width = (Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))) * 100).toFixed(1) + '%'; };
   addEventListener('scroll', prog, { passive: true }); prog();
 
   // ---- draw loop
-  const hamPath = (yl, yr) => `M300 ${yl.toFixed(1)}Q400 ${((yl + yr) / 2 + 95).toFixed(1)} 500 ${yr.toFixed(1)}`;
+  const hamPath = (yl, yr) => `M300 ${yl.toFixed(1)}Q400 ${((yl + yr) / 2 + 62).toFixed(1)} 500 ${yr.toFixed(1)}`;
   const E = Object.fromEntries(['rig', 'ham', 'ham2', 'kl', 'kr', 'drifter', 'dbody', 'tags', 'storm', 'flash', 'orb', 'skyday', 'usdc', 'hat', 'rain', 'stars'].map(k => [k, $(k)]));
   let t0 = performance.now(), vis = true, last = 0;
   const vio = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); vio.observe(svg);
-  const hatPos = () => [400 - 62, (S.yl + S.yr) / 2 + 40 - 30];
+  const hatPos = () => [400 - 47, (S.yl + S.yr) / 2 + 8];
   function bez(a, c, b, t) { const u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
   function frame(now) {
     requestAnimationFrame(frame);
@@ -189,7 +192,7 @@
     const d = hamPath(S.yl, S.yr); E.ham.setAttribute('d', d); E.ham2.setAttribute('d', d);
     E.ham.setAttribute('opacity', S.ham.toFixed(3)); E.ham2.setAttribute('opacity', S.ham.toFixed(3));
     E.kl.setAttribute('cx', 300); E.kl.setAttribute('cy', S.yl.toFixed(1)); E.kr.setAttribute('cx', 500); E.kr.setAttribute('cy', S.yr.toFixed(1));
-    const my = (S.yl + S.yr) / 2 + 40, gy = 452;
+    const my = (S.yl + S.yr) / 2 + 31, gy = 450;
     E.drifter.setAttribute('transform', `translate(400 ${lerp(my, gy, Math.min(1, (1 - S.ham) / 0.88)).toFixed(1)}) rotate(${(-S.sit * 16).toFixed(1)})`);
     E.hat.setAttribute('transform', `translate(${(S.sit * 6).toFixed(1)} ${(-S.sit * 8 - S.drop * 5).toFixed(1)})`);
     S.drop = Math.max(0, S.drop - dt * 6);
@@ -205,7 +208,7 @@
     // coins
     const speed = (S.coinSpeed || .3) * (R ? 0 : 1);
     coins.forEach((c, i) => {
-      if (S.coinMode === 'none' || (S.coinMode === 'crowd' && Math.abs(toll(S.crowd)) < .05)) { c.setAttribute('cx', -50); return; }
+      if (S.coinMode === 'none' || (S.coinMode === 'crowd' && Math.abs(toll(S.crowd)) < .05)) { c.setAttribute('opacity', 0); return; }
       ph[i] = (ph[i] + dt * speed * (S.coinMode === 'hat' ? .5 : 1)) % 1;
       let p, a, b, ctl;
       if (S.coinMode === 'crowd') {
@@ -226,19 +229,19 @@
   SI.onPrices(p => {
     SI.pxNow = p; const n = p.NVDA; if (!n) return;
     $('tagL').textContent = SI.usd(n.mid);
-    $('tagR').textContent = SI.usd(n.mid * (1 + toll(S.crowd) / 100 / 365 * 3));
+    $('tagR').textContent = SI.usd(SI.stats('NVDA').mark);
   });
   // chapter six: the hammock becomes a vault, split by share
   function share() {
     const r = $('share'), A = Math.round(100 * Math.pow(1000, +r.value / 100) / 100) * 100, st = SI.stats('NVDA');
-    const pool = st.tvl + A, f = SI.funding('NVDA'), hr = f[f.length - 1];
-    $('shareV').textContent = SI.usd(A, 0);
+    const POOL = 1e6, pool = POOL + A, hr = st.last; // an example pool, said so in the chapter
+    $('shareV').textContent = SI.usd(A, 0); r.setAttribute('aria-valuetext', SI.usd(A, 0));
     $('shP').textContent = (A / pool * 100 < 0.01 ? '<0.01' : (A / pool * 100).toFixed(2)) + '%';
-    $('shT').textContent = SI.usd(Math.abs(hr * A), 4);
-    $('shY').textContent = SI.usd(A * st.net / 100, 0);
-    $('poolT').textContent = `pool ${SI.big(st.tvl)} + you ${SI.big(A)}`;
+    $('shT').textContent = SI.sgn(hr * A * SI.HEDGE, 3);
+    $('shY').textContent = SI.sgn(A * st.net30 / 100, 0); $('shY').title = `On the last 7 days alone: ${SI.sgn(A * st.net7 / 100, 0)}`; const s7 = document.getElementById('sh7'); if (s7) s7.textContent = `On the last 7 days alone it would be ${SI.sgn(A * st.net7 / 100, 0)}. Not a forecast.`;
+    $('poolT').textContent = `example $1M + you ${SI.big(A)}`;
   }
-  $('share').addEventListener('input', share); share();
+  $('share').addEventListener('input', share); share(); SI.onFunding(share);
   crowd(); rope(); visit('all');
   requestAnimationFrame(frame);
 }
