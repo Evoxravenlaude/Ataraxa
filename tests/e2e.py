@@ -63,7 +63,7 @@ def pages(br):
             P = Page(br, LIVE, w, h, touch=touch); p = P.go(path, 500); o = p.evaluate('document.documentElement.scrollWidth-innerWidth'); check(f'{path} at {w}: fits the width', o <= 0, o); P.close(f'{path} at {w}')
     P = Page(br, LIVE); p = P.go('index.html')
     bad = p.evaluate("""async()=>{const o=[];for(const a of document.querySelectorAll('a[href]')){const u=new URL(a.href);if(u.origin!==location.origin)continue;const r=await fetch(u.pathname);if(!r.ok){o.push(a.href);continue}if(u.hash&&u.pathname.endsWith('.html')&&!u.pathname.includes('app')){const d=new DOMParser().parseFromString(await r.text(),'text/html');if(!d.querySelector(u.hash))o.push(a.href)}}return o}"""); check('every link on the landing page goes somewhere', not bad, bad)
-    check('six rows on the board', p.locator('#brd [data-href]').count() == 6); check('labels say live', 'live' in P.text('#live .feed')); m = p.locator('[data-markets-x]'); p.wait_for_timeout(300); check('the Markets X link shows and points at the right account', m.is_visible() and m.get_attribute('href') == 'https://x.com/Ataraxa_Market', m.get_attribute('href'))
+    check('six rows on the board', p.locator('#brd [data-href]').count() == 6); check('no live-feed chips anywhere, and nothing to explain while live', p.locator('.feed').count() == 0 and p.locator('[data-asof]').evaluate_all('e=>e.every(x=>!x.textContent)')); m = p.locator('[data-markets-x]'); p.wait_for_timeout(300); check('the Markets X link shows and points at the right account', m.is_visible() and m.get_attribute('href') == 'https://x.com/Ataraxa_Market' and m.get_attribute('aria-label') == 'Ataraxa Markets on X' and m.locator('svg').count() == 1, m.get_attribute('href')); check('no Labs link', p.locator('a[href*="Ataraxa_Labs"]').count() == 0 and 'Ataraxa Labs' not in P.text('footer')); check('no Find out how button', p.get_by_text('Find out how').count() == 0)
     p.click('#brd button[data-k=paid]'); check('board sorts', P.text('#brd [data-href] .nm b') == 'MSFT', P.text('#brd [data-href] .nm b')); check('sort is announced', p.locator('#brd [aria-sort=descending]').count() == 1)
     p.click('#vaults [data-t=spicy]'); check('filter dims the rest', p.locator('#acc a.dim').count() == 4 and p.locator('#brd [data-href]').count() == 2)
     p.fill('#dep', '10000'); p.click('#ff'); expect(p.locator('#ff')).to_contain_text('again', timeout=20000); want = p.evaluate("SI.funding('NVDA',168).reduce((v,x)=>v+1e4*.8*x,0)"); check('sleep through last week adds real hours', f'${want:.2f}' in P.text('#ffE'), (want, P.text('#ffE')))
@@ -120,14 +120,14 @@ def ledger(br, P):
 def down(br):
     print('feeds down')
     P = Page(br, DOWN, storage={'ataraxa-practice-v2': {'v': 2, 'cash': 1000, 'pos': {'NVDA': {'v': 500, 'put': 500, 'f': 0, 'c': 0, 'last': int(time.time()), 'since': int(time.time())}}, 'ev': [], 'tolls': [], 'f': 0, 'c': 0}}); p = P.go('app.html', 4200)
-    check('says it is a snapshot, with a date', 'snapshot of real Lighter funding' in P.text('#main') and 'Dec 23' in P.text('.feed'), P.text('.feed')); check('still shows real numbers', '9.1%' in P.text('.vc[data-s=NVDA]')); check('not marked live', p.locator('.feed.live').count() == 0)
+    check('says it is a snapshot, with a date', 'snapshot of real Lighter funding' in P.text('#main') and 'Dec 23' in P.text('#main [data-asof]'), P.text('#main [data-asof]')); check('still shows real numbers', '9.1%' in P.text('.vc[data-s=NVDA]')); check('the date shows only because the feed is down', p.locator('[data-asof]:not(:empty)').count() >= 1)
     s = p.evaluate("JSON.parse(localStorage.getItem('ataraxa-practice-v2'))"); check('pays nothing it cannot verify', s['pos']['NVDA']['v'] == 500 and not s['tolls'])
     p.goto(DOWN + '/index.html'); p.wait_for_timeout(800); check('landing works too', p.locator('#brd [data-href]').count() == 6); P.close('feeds down')
     P = Page(br, DOWN, storage={'ataraxa-practice-v2': 'garbage'}); p = P.go('app.html'); check('survives broken saved data', '$25,000' in P.text('#acct')); P.close('broken storage')
     # /api is down but Lighter's public API answers: the browser reads it directly
     P = Page(br, DOWN); js = "const m=require('./tests/site/mock_lighter.js');process.stdout.write(JSON.stringify(m.reply(process.argv[1])))"
     P.c.route(re.compile('^https://api.rh.lighter.xyz/'), lambda r: r.fulfill(content_type='application/json', headers={'access-control-allow-origin': '*'}, body=subprocess.check_output(['node', '-e', js, r.request.url], cwd=ROOT)))
-    p = P.go('app.html', 4000); check('falls back to Lighter directly', 'live funding' in P.text('.feed'), P.text('.feed')); P.close('direct')
+    p = P.go('app.html', 4000); check('falls back to Lighter directly', p.evaluate("SI.SYMS.every(s=>SI.stats(s).source==='live')") and p.locator('[data-asof]:not(:empty)').count() == 0, p.evaluate("SI.SYMS.map(s=>SI.stats(s).source)")); P.close('direct')
 
 def chain(br):
     print('on-chain, against the real contract')
