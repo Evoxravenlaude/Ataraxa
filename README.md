@@ -21,7 +21,7 @@ Static pages, no build step. Vercel serves the top of this repo as it is.
 
 **On-chain mode.** Off for every stock until `assets/js/config.js` has its vault address. `node contracts/scripts/site_config.js deploy.json` fills it in after a deployment.
 
-**X links.** `labs_x` and `markets_x` in `assets/js/config.js`. The Markets link hides itself if it is empty.
+**X link.** `markets_x` in `assets/js/config.js` is the account behind the X logo in the footer. Empty hides it.
 
 ## The rest
 
@@ -33,6 +33,8 @@ Static pages, no build step. Vercel serves the top of this repo as it is.
 node tests/site/serve.js live 8391
 node tests/site/funding.test.js
 node tests/site/ledger.test.js
+python tests/devices.py 8391 layout.json layout       # 22 screen sizes: overlaps, cut-off text, small tap targets
+python tests/devices.py 8391 flows.json interact      # the main flows on phones, tablets and desktops
 python tests/e2e.py
 ```
 

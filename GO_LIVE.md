@@ -13,7 +13,7 @@ The site sits at the top of the repo, exactly where the current repo has it, so 
 | `funding-log/` + `.github/workflows/funding-log.yml` | Logs every settled hourly funding rate and rewrites `funding-log/data/REPORT.md`. Starts with 750 real hours per stock (31 days) already in it. | Ready, runs hourly on GitHub |
 | `contracts/` | `AtaraxaVault.sol`: one vault per stock. USDG in, shares out, allowlist, cap, pause, redemption queue, bounded value reports, freeze, escape hatch. 38 tests, one of them random walks of thousands of steps. | Ready for testnet, **not audited** |
 | `keeper/` | Python service that runs a vault. 17 strategy tests and an end-to-end run against the real contract. Dry run by default. | Ready for testnet |
-| `tests/` | Browser tests for every page and flow, including deposits from a wallet into the real contract on a local chain. | 169 checks pass: `python tests/e2e.py` |
+| `tests/` | Browser tests for every page and flow, including deposits from a wallet into the real contract on a local chain. | 171 checks pass: `python tests/e2e.py` |
 
 ## Checked against the live system on 23 December 2026
 
