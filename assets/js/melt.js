@@ -99,8 +99,9 @@ void main(){
       function name() {
         const w = stick.clientWidth, H = stick.clientHeight, s = Math.min(1, 1600 / w); tc.width = Math.round(w * s); tc.height = Math.round(H * s);
         const g = tc.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, tc.width, tc.height); g.scale(s, s);
-        let f = 200; g.font = `400 ${f}px "Faculty Glyphic"`; const m = g.measureText('Ataraxa').width; f = Math.min(f * (w * (w < H ? .93 : .84)) / m, H * .5); g.font = `400 ${f}px "Faculty Glyphic"`;
-        g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('Ataraxa', w * (w < H ? .5 : .455), H * (w < H ? .165 : w < H * 1.45 ? .205 : .29) + f * .36); put(3, tc);
+        const flat = H <= 500 && w > H * 1.3; // a phone on its side: a smaller name, high in the sky, clear of the words below
+        let f = 200; g.font = `400 ${f}px "Faculty Glyphic"`; const m = g.measureText('Ataraxa').width; f = Math.min(f * (w * (w < H ? .93 : .84)) / m, H * (flat ? .27 : .5)); g.font = `400 ${f}px "Faculty Glyphic"`;
+        g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('Ataraxa', w * (w < H || flat ? .5 : .455), flat ? 64 + f * .72 : H * (w < H ? .165 : w < H * 1.45 ? .205 : .29) + f * .36); put(3, tc);
       }
       const fbA = stick.querySelector('.fb.a'), fbB = stick.querySelector('.fb.b');
       Promise.all([load(fbA.currentSrc || fbA.src), load(fbB.currentSrc || fbB.src), load('assets/art/hero_depth.png'), document.fonts ? document.fonts.load('400 80px "Faculty Glyphic"', 'Ataraxa') : 0]).then(([ia, ib, id]) => {
