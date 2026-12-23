@@ -1,6 +1,6 @@
 // Public settings only: no keys, no secrets. A vault stays switched off in the app until its address is here.
 // Fill it with: node contracts/scripts/site_config.js deploy.json
-// markets_x is the X link for this product's account. It stays hidden on the site while it is empty.
+// markets_x is the X account linked from the footer. Leave it empty to hide the link.
 window.SI_CONFIG = {
   "chain": {
     "id": 4663,
@@ -17,6 +17,5 @@ window.SI_CONFIG = {
     "META": null,
     "AMZN": null
   },
-  "labs_x": "https://x.com/Ataraxa_Labs",
   "markets_x": "https://x.com/Ataraxa_Market"
 };

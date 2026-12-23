@@ -153,11 +153,11 @@ window.SI = (() => {
     return `The live feed can't be reached from here, so this is a snapshot of real Lighter funding for the 30 days to ${utc(SNAPSHOT.end)}.`;
   }
   function labels() {
-    const s = status(), P = { live: 'live prices', index: 'Lighter index prices', snapshot: 'prices from ' + utc(SNAPSHOT.end) }[s.price], G = { live: 'live funding', part: `live funding for ${s.freshN} of 6`, late: 'funding to ' + utc(newest()), snapshot: 'snapshot funding' }[s.funding], txt = !tried && s.funding === 'snapshot' ? 'reading the feeds' : `${P}, ${G}`;
-    document.querySelectorAll('.feed').forEach(el => { el.classList.toggle('live', s.price !== 'snapshot' && s.funding === 'live'); const b = el.querySelector('b'); if (b && b.textContent !== txt) b.textContent = txt; });
+    const s = status();
     const put = (q, t) => document.querySelectorAll(q).forEach(el => { if (el.textContent !== t) el.textContent = t; });
     put('[data-fundsrc]', sourceText()); put('[data-pxsrc]', !tried && s.price === 'snapshot' ? '' : { live: 'Token prices come from the public stock token feed.', index: 'Prices are Lighter’s index prices: the stock token feed is not answering.', snapshot: `Prices are from ${utc(SNAPSHOT.end)}: the live feeds are not answering.` }[s.price]);
-    put('[data-asof]', tried && (s.price === 'snapshot' || s.funding === 'snapshot') ? `Numbers from ${utc(SNAPSHOT.end)}` : ''); document.documentElement.dataset.feed = s.price === 'snapshot' ? 'old' : 'ok';
+    // nothing to say while everything is live; otherwise say plainly how old the numbers are
+    put('[data-asof]', !tried ? '' : s.price === 'snapshot' || s.funding === 'snapshot' ? `Numbers from ${utc(SNAPSHOT.end)}` : s.funding === 'late' ? `Funding to ${utc(newest())}` : s.funding === 'part' ? `Up to date for ${s.freshN} of 6 stocks` : ''); document.documentElement.dataset.feed = s.price === 'snapshot' ? 'old' : 'ok';
   }
 
   // ---------- formatting ----------
