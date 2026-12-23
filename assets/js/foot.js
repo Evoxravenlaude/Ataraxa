@@ -2,8 +2,7 @@
 // 30-day funding rate, and backwards while its last hour was negative.
 {
   const el = document.querySelector('.foot'), sc = el.querySelector('.foot-sc');
-  const mk = document.querySelector('[data-markets-x]'); if (mk && SI.CFG.markets_x) { mk.href = SI.CFG.markets_x; mk.hidden = false; }
-  document.querySelectorAll('[data-labs-x]').forEach(a => { a.href = SI.CFG.labs_x; });
+  document.querySelectorAll('[data-markets-x]').forEach(a => { if (SI.CFG.markets_x) a.href = SI.CFG.markets_x; else a.hidden = true; });
   if (sc) {
     const [bg, back, front, over] = ['bg', 'back', 'front', 'over'].map(c => { const x = document.createElement('canvas'); x.className = c; x.setAttribute('aria-hidden', 'true'); sc.append(x); return x; });
     const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
