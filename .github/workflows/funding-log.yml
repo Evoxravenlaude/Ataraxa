@@ -1,0 +1,31 @@
+# Logs settled hourly funding for the six stocks on Lighter (Robinhood Chain) and commits it to funding-log/data.
+# The first run backfills all available history. Read funding-log/data/REPORT.md for the running answer.
+name: funding-log
+on:
+  schedule:
+    - cron: '7 * * * *'   # every hour, a few minutes after funding settles
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: funding-log, cancel-in-progress: false }
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node funding-log/log_funding.js
+      - name: Commit new hours
+        env:
+          # Commits are authored as the repo owner, matching the project's commit rule. Change if you prefer a bot.
+          GIT_AUTHOR_NAME: Rav3n
+          GIT_AUTHOR_EMAIL: 131954720+Evoxravenlaude@users.noreply.github.com
+          GIT_COMMITTER_NAME: Rav3n
+          GIT_COMMITTER_EMAIL: 131954720+Evoxravenlaude@users.noreply.github.com
+        run: |
+          git add funding-log/data
+          git diff --cached --quiet && exit 0
+          git commit -m "funding log: $(date -u +%Y-%m-%dT%H:00Z)"
+          git push
