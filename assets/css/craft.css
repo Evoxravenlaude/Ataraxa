@@ -1,0 +1,157 @@
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--soft:cubic-bezier(.22,1.2,.36,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.077,0.258,0.48,0.698,0.881,1.016,1.101,1.141,1.147,1.129,1.1,1.067,1.036,1.011,0.993,0.983,0.978,0.979,0.982,0.987,0.992,0.996,0.999,1.002,1.003,1);--soft:linear(0,0.051,0.17,0.32,0.475,0.618,0.74,0.839,0.914,0.968,1.003,1.025,1.035,1.038,1.037,1.032,1.027,1.021,1.015,1.01,1.006,1.003,1.001,1,0.999,0.999,1)}}
+/* Ataraxa craft: the small movements. Wet-paint blurs, tesserae for confetti, ember for light. Everything has a job. */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* 1. tilt with a glare under the cursor */
+[data-tilt]{--rx:0deg;--ry:0deg;--gx:50%;--gy:0%;--gl:0;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .7s var(--soft),border-color .2s;transform-style:preserve-3d;will-change:transform}
+[data-tilt].live{transition:transform .08s linear,border-color .2s}
+[data-tilt]>.glare{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:var(--gl);transition:opacity .4s;mix-blend-mode:screen;background:radial-gradient(340px circle at var(--gx) var(--gy),rgba(255,214,160,.34),rgba(236,122,64,.1) 40%,transparent 68%)}
+
+/* 2. digits land one after another */
+.dg{display:inline-flex;font-variant-numeric:tabular-nums}
+.dg i{font-style:normal;display:inline-block;white-space:pre}
+.dg i.n{animation:dgin .5s calc(var(--i)*32ms) var(--soft) both}
+@keyframes dgin{from{opacity:0;transform:translateY(.45em) scale(.9);filter:blur(6px)}}
+
+/* 3. words change through a soft blur */
+.sw{display:inline-grid;justify-items:start;align-items:center;max-width:100%}
+.sw>*{grid-area:1/1;transition:opacity .26s,filter .26s,transform .34s var(--ease)}
+.sw>.in{animation:swin .38s var(--ease)}
+.sw>.out{opacity:0;filter:blur(8px);transform:translateY(-.35em);position:relative;pointer-events:none}
+@keyframes swin{from{opacity:0;filter:blur(8px);transform:translateY(.4em)}}
+
+/* 5. gooey quick actions */
+.goo{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;transition:transform .5s var(--soft)}.down .goo:not(.on):not(:focus-within){transform:translateY(90px)}
+.goo .blob{position:absolute;inset:-190px -40px -40px -40px;filter:url(#goo);pointer-events:none}
+.goo .blob i{position:absolute;right:40px;bottom:40px;width:56px;height:56px;border-radius:50%;background:var(--moon);transition:transform .55s var(--spring),width .4s var(--ease)}
+.goo .blob i+i{width:48px;height:48px;right:44px;bottom:44px;transition-delay:calc((3 - var(--k))*28ms)}
+.goo.on .blob i+i{transform:translateY(calc(var(--k)*-58px - 6px));transition-delay:calc(var(--k)*34ms)}
+.goo button,.goo a{position:absolute;border:0;background:none;color:#170d08;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:50%}
+.goo .main{inset:0;font:0/0 a}
+.goo .main svg{width:22px;height:22px;transition:transform .5s var(--spring)}
+.goo.on .main svg{transform:rotate(135deg)}
+.goo .act{width:48px;height:48px;right:4px;bottom:4px;opacity:0;visibility:hidden;transition:transform .55s var(--spring),opacity .2s,visibility .2s;transition-delay:calc((3 - var(--k))*28ms)}
+.goo.on .act{opacity:1;visibility:visible;transform:translateY(calc(var(--k)*-58px - 6px));transition-delay:calc(var(--k)*34ms)}
+.goo .act svg{width:20px;height:20px}
+.goo .act span{position:absolute;right:58px;white-space:nowrap;padding:8px 12px;border-radius:var(--r);background:rgba(21,17,15,.94);border:1px solid var(--line2);color:var(--ink);font:500 13px var(--sans);opacity:0;transform:translateX(8px);filter:blur(5px);transition:all .3s var(--ease)}
+.goo.on .act span{opacity:1;transform:none;filter:none;transition-delay:calc(var(--k)*40ms + 90ms)}
+
+/* 6. one icon becomes another */
+.ic{position:relative;display:inline-grid;width:18px;height:18px;flex:none}
+.ic svg{grid-area:1/1;width:100%;height:100%;transition:opacity .22s,transform .32s var(--spring),filter .22s}
+.ic svg+svg{opacity:0;transform:scale(.3);filter:blur(4px)}
+[data-on="1"]>.ic svg:first-child{opacity:0;transform:scale(.3);filter:blur(4px)}
+[data-on="1"]>.ic svg+svg{opacity:1;transform:none;filter:none}
+svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 7. it worked */
+.okc{width:64px;height:64px;border-radius:50%;background:var(--up);display:grid;place-items:center;color:#0d0b0a;animation:okin .7s var(--soft) both}
+.okc svg{width:34px;height:34px}.okc path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s .28s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes okin{from{opacity:0;transform:scale(.55) rotate(-18deg);filter:blur(18px)}}
+
+/* 8. stock group: the neighbours notice too */
+.avs{display:inline-flex;padding:10px 0}
+.avs a{position:relative;display:grid;place-items:center;width:46px;height:46px;margin-left:-10px;border-radius:50%;background:#1f1916;border:2px solid var(--bg);transform:translateY(calc(var(--l,0)*-9px)) scale(calc(1 + var(--l,0)*.1));transition:transform .45s var(--spring);text-decoration:none}
+.avs a:first-child{margin-left:0}.avs img{width:54%;height:54%;object-fit:contain}
+.avs a span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,6px);padding:5px 9px;border-radius:5px;background:var(--ink);color:var(--bg);font:12px var(--mono);white-space:nowrap;opacity:0;filter:blur(4px);transition:all .22s var(--ease);pointer-events:none;z-index:3}
+.avs a:hover span,.avs a:focus-visible span{opacity:1;transform:translate(-50%,0);filter:none}
+
+/* 9. a hand of cards */
+.fan{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;perspective:1400px}
+.fan .fc{position:relative;min-height:clamp(340px,42vw,470px);border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2vw,26px);transition:transform .9s var(--spring),box-shadow .4s;transition-delay:calc(var(--i)*60ms);background:#15110f;transform-origin:50% 120%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.fan .fc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.78);transition:transform 1.2s var(--ease),filter .5s}
+.fan .fc::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,7,.93) 6%,rgba(10,8,7,.62) 34%,transparent 62%),linear-gradient(180deg,rgba(10,8,7,.6),transparent 34%)}
+.fan .fc>*:not(img){position:relative;z-index:2}
+.fan .fc b{font:500 clamp(44px,4.6vw,68px)/1 var(--sans);letter-spacing:-.045em}
+.fan .fc p{color:#e0d3bd;margin-top:8px;font-size:15px}
+.fan:not(.open) .fc:nth-child(1){transform:translateX(104%) rotate(-5deg)}
+.fan:not(.open) .fc:nth-child(3){transform:translateX(-104%) rotate(5deg)}
+.fan:not(.open) .fc:nth-child(2){transform:translateY(-10px)}
+.fan.open.done .fc{transition-delay:0s;transition-duration:.6s}
+@media(hover:hover){.fan.open .fc:hover{transform:translateY(-12px) rotate(-.6deg)}.fan.open .fc:hover>img{transform:scale(1.05);filter:none}
+.fan.open .fc:nth-child(1):hover~.fc{transform:translateX(10px)}.fan.open:has(.fc:nth-child(3):hover) .fc:nth-child(-n+2){transform:translateX(-10px)}
+.fan.open:has(.fc:nth-child(2):hover) .fc:nth-child(1){transform:translateX(-10px)}.fan.open .fc:nth-child(2):hover~.fc{transform:translateX(10px)}}
+@media(max-width:820px){.fan{grid-template-columns:1fr}.fan .fc{min-height:280px}.fan:not(.open) .fc:nth-child(1){transform:translateY(60%) rotate(-3deg)}.fan:not(.open) .fc:nth-child(3){transform:translateY(-60%) rotate(3deg)}}
+
+/* 10. no: three knocks, the last one softer */
+.shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{0%,100%{transform:none}15%{transform:translateX(-9px)}35%{transform:translateX(8px)}55%{transform:translateX(-6px)}78%{transform:translateX(3px)}}
+.field.bad{border-color:var(--down)}
+
+/* 11. cleared text dissolves */
+.dis{position:absolute;pointer-events:none;white-space:pre;color:var(--ink);animation:dis .42s var(--ease) forwards;transform-origin:0 50%}
+@keyframes dis{to{opacity:0;filter:blur(10px);transform:translateX(10px) scale(1.03)}}
+
+/* 12. skeletons, then a blurred cross-fade */
+.sk{position:relative;overflow:hidden;border-radius:6px;background:var(--bg3);color:transparent!important}
+.sk>*{visibility:hidden}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(243,154,94,.13) 45%,rgba(242,233,214,.1) 55%,transparent 80%);background-size:220% 100%;animation:shmv 1.5s linear infinite}
+@keyframes shmv{from{background-position:180% 0}to{background-position:-60% 0}}
+.unveil{animation:unv .5s var(--ease)}
+@keyframes unv{from{opacity:.2;filter:blur(9px)}}
+
+/* 13. the second line trails the first */
+[data-lines] .l{display:block;opacity:0;transform:translateY(.55em);filter:blur(12px);transition:opacity .8s var(--ease),transform 1s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--i)*190ms)}
+[data-lines].in .l{opacity:1;transform:none;filter:none}
+
+/* 14. waiting text */
+.shim{background:linear-gradient(100deg,var(--mute) 38%,#fff3dc 50%,var(--mute) 62%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shmt 2.1s linear infinite}
+@keyframes shmt{from{background-position:130% 0}to{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){.shim{background:none;color:var(--ink)}}
+
+/* 15. working glow around the edge */
+.aura{position:relative;isolation:isolate}
+.aura::before,.aura::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 38%,var(--moon) 58%,#ffd9a0 66%,var(--moon2) 74%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:aur 3.2s linear infinite}
+.aura::after{inset:-7px;padding:9px;filter:blur(9px);opacity:.75}
+@keyframes aur{to{--ang:360deg}}
+
+/* 16. menus grow out of their button */
+.mn{position:absolute;z-index:70;min-width:200px;padding:6px;border-radius:12px;background:#1a1512;border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.5);transform-origin:var(--ox,100%) var(--oy,0);transform:scale(.55,.2);opacity:0;visibility:hidden;filter:blur(8px);transition:transform .2s cubic-bezier(.4,0,1,1),opacity .16s,filter .18s,visibility .2s}
+.mn.on{transform:none;opacity:1;visibility:visible;filter:none;transition:transform .5s var(--soft),opacity .2s,filter .3s}
+.mn button,.mn a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--ink);font:500 14px var(--sans);text-align:left;text-decoration:none;cursor:pointer}
+.mn button:hover,.mn a:hover,.mn button:focus-visible,.mn a:focus-visible{background:var(--glass)}
+.mn [aria-checked=true]::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--moon)}
+.mn .hd{padding:10px 12px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:6px}
+.mn .hd b{display:block;font:500 15px var(--mono);color:var(--ink);margin:3px 0}
+
+/* 17. toasts arrive slowly and leave fast */
+#toasts{position:fixed;left:18px;bottom:18px;z-index:90;display:grid;gap:8px;justify-items:start;pointer-events:none;width:min(440px,calc(100vw - 100px))}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:100%;padding:12px 16px;border-radius:12px;background:#1d1815;border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:14px;animation:tin .6s var(--soft)}
+.toast i{width:9px;height:9px;flex:none;border-radius:2px;background:var(--moon);transform:rotate(12deg)}.toast.ok i{background:var(--up)}.toast.no i{background:var(--down)}
+.toast a{color:var(--moon2)}
+.mn hr{height:1px;margin:6px 0;border:0;background:var(--line)}
+@media(max-width:760px){.goo{display:none}}
+.toast.keep{align-items:flex-start}.toast .xb{margin:-6px -8px -6px auto;width:36px;height:36px;flex:none;border:0;border-radius:6px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.toast .xb:hover{color:var(--ink);background:var(--glass)}.toast .xb svg{width:15px;height:15px}
+.toast.bye{animation:tout .17s cubic-bezier(.5,0,1,1) forwards}
+@keyframes tin{from{opacity:0;transform:translateY(26px) scale(.92);filter:blur(10px)}}
+@keyframes tout{to{opacity:0;transform:translateY(8px) scale(.97);filter:blur(4px)}}
+
+/* 18. watch a stock */
+.wt{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(14,11,10,.72);color:var(--sand);cursor:pointer;transition:transform .5s var(--spring),color .2s}
+.wt:hover{transform:scale(1.1)}.wt:active{transform:scale(.86)}
+.wt .ic{width:20px;height:20px}.wt[data-on="1"]{color:var(--moon2)}
+.fleck{position:fixed;z-index:85;pointer-events:none;width:var(--w);height:var(--h);background:var(--c);border-radius:1.5px;left:var(--x);top:var(--y);animation:flk .72s cubic-bezier(.12,.8,.3,1) forwards}
+@keyframes flk{0%{transform:translate(-50%,-50%) rotate(0) scale(.2)}55%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1)}}
+
+/* 19. an arrow that opens up */
+.arr{display:inline-flex;align-items:center;gap:9px;min-height:40px;text-decoration:none;font:500 15px var(--sans);color:var(--ink)}
+.arr svg{width:26px;height:14px;overflow:visible}
+.arr path{fill:none;stroke:var(--moon2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--spring),d .3s}
+.arr .sh{transform:scaleX(.62);transform-origin:100% 50%}
+.arr:hover .sh,.arr:focus-visible .sh{transform:none}
+.arr .hd{transform:scaleY(.72);transform-origin:50% 50%;transform-box:fill-box}
+.arr:hover .hd,.arr:focus-visible .hd{transform:none}
+
+/* 20. a checkbox that draws itself */
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:14px;line-height:1.45;cursor:pointer;padding:6px 0}
+.ck input{position:absolute;opacity:0;width:24px;height:24px;margin:0;cursor:pointer}
+.ck .bx{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .4s var(--spring)}
+.ck .bx svg{width:16px;height:16px}.ck .bx path{fill:none;stroke:#170d08;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .32s cubic-bezier(.65,0,.35,1)}
+.ck input:checked+.bx{background:var(--moon);border-color:var(--moon);transform:scale(1.06)}
+.ck input:checked+.bx path{stroke-dashoffset:0}
+.ck input:focus-visible+.bx{outline:2px solid var(--moon2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.okc path{stroke-dashoffset:0}[data-lines] .l{opacity:1;transform:none;filter:none}.fan:not(.open) .fc{transform:none!important}}
+
+/* a plate for numbers that sit on a painting */
+.plate{background:rgba(14,11,10,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
